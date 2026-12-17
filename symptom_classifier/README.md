@@ -5,10 +5,8 @@ description to one of ten hospital departments, and serves it with FastAPI. It i
 [MediMap AI](../README.md). The dataset, model choice, training and evaluation are explained in
 [docs/ml.md](../docs/ml.md).
 
-| Model (same 26-row test set) | Accuracy | Macro F1 |
-|---|---|---|
-| TF-IDF + logistic regression (baseline) | 57.7 % | 0.56 |
-| **Bio_ClinicalBERT, fine-tuned** | **69.2 %** | **0.68** |
+On the 26-row test set the fine-tuned Bio_ClinicalBERT reaches 69.2 % accuracy (macro F1 0.68), against 57.7 %
+(macro F1 0.56) for a TF-IDF and logistic regression baseline.
 
 The right department is in the model's top three for 92 % of test rows. All numbers, curves and plots are in
 [`reports/`](reports/).

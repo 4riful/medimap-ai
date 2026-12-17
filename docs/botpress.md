@@ -2,6 +2,12 @@
 
 [Back to the overview](../README.md)
 
+Contents: [Conversation flow](#conversation-flow) ·
+[Classifier integration](#classifier-integration-execute-code-card) · [Configuration](#configuration) ·
+[Tunnel setup](#tunnel-setup-connecting-botpress-cloud-to-the-local-classifier) ·
+[Troubleshooting](#troubleshooting) · [Test conversations](#test-conversations) ·
+[Known limitations](#known-limitations)
+
 The chat assistant is a Botpress Cloud bot (named HealthAssistant in the Botpress account). It asks the patient
 three questions, sends the answers to the classifier API, and replies with a department and a link to book a doctor
 there. Botpress hosts the bot, so its workflow lives in the Botpress account; this page records how it is built.
@@ -13,15 +19,16 @@ after an emergency check.
 
 ## Conversation flow
 
-| Node | What it does |
-|---|---|
-| `Greeting_Node` | Says the bot is a demo and not a diagnosis, then asks a Yes/No emergency question: severe chest pain, severe difficulty breathing, fainting, signs of a stroke, or heavy bleeding. |
-| `Standard1` | On Yes: "Please call your local emergency number or go to the nearest emergency department now." The conversation ends. |
-| `Symptom_Collection_Node` | On No: three free-text questions, saved to `mainComplaint`, `otherSymptoms` and `duration`. |
-| `API_call_to_symtomps_classifier` | An Execute Code card that calls `POST /classify` and writes the reply. |
-| `Result-to-User` | Shows the reply, then asks "Would you like to describe something else?" |
-| `Standard2` | On Yes: clears the answers and goes back to the questions. |
-| `Standard3` | On No: "Take care!" and the conversation ends. |
+1. `Greeting_Node` says the bot is a demo and not a diagnosis, then asks a Yes/No emergency question: severe chest
+   pain, severe difficulty breathing, fainting, signs of a stroke, or heavy bleeding.
+2. `Standard1`, on Yes: "Please call your local emergency number or go to the nearest emergency department now."
+   The conversation ends.
+3. `Symptom_Collection_Node`, on No: three free-text questions, saved to `mainComplaint`, `otherSymptoms` and
+   `duration`.
+4. `API_call_to_symtomps_classifier` is an Execute Code card that calls `POST /classify` and writes the reply.
+5. `Result-to-User` shows the reply, then asks "Would you like to describe something else?"
+6. `Standard2`, on Yes: clears the answers and goes back to the questions.
+7. `Standard3`, on No: "Take care!" and the conversation ends.
 
 The three questions:
 
@@ -70,12 +77,11 @@ workflow.reply += `\n\n_This is an automated suggestion from a demo model, not m
 
 How the reply is worded:
 
-| API response | Reply |
-|---|---|
-| `source: "model"`, `fallback: false` (top confidence ≥ 0.7) | One department with its confidence |
-| `fallback: true` | "I'm not sure", the top three departments with percentages, and General Medicine as a safe start |
-| `source: "keywords"` | One department as a rough guess, no percentage |
-| Error or timeout | An apology and a link to the booking page |
+- `source: "model"` and `fallback: false` (top confidence of 0.7 or more): one department with its confidence.
+- `fallback: true`: "I'm not sure", the top three departments with percentages, and General Medicine as a safe
+  start.
+- `source: "keywords"`: one department as a rough guess, with no percentage.
+- Error or timeout: an apology and a link to the booking page.
 
 `Standard2` resets the answers before the loop:
 
@@ -93,11 +99,13 @@ asked because it makes the conversation feel natural.
 
 ## Configuration
 
-| Configuration variable | Value |
-|---|---|
-| `CLASSIFIER_URL` | The `https://….trycloudflare.com` address printed by `symptom_classifier/tunnel.sh`, no trailing slash |
-| `CLASSIFIER_API_KEY` | The `CLASSIFIER_API_KEY` from `symptom_classifier/.env`. Type it into Botpress yourself; never commit it. |
-| `BOOKING_URL` | `http://localhost:5173` |
+Configuration variables:
+
+- `CLASSIFIER_URL`: the `https://….trycloudflare.com` address printed by `symptom_classifier/tunnel.sh`, with no
+  trailing slash.
+- `CLASSIFIER_API_KEY`: the `CLASSIFIER_API_KEY` from `symptom_classifier/.env`. Type it into Botpress yourself and
+  never commit it.
+- `BOOKING_URL`: `http://localhost:5173`.
 
 Workflow variables: `mainComplaint`, `otherSymptoms`, `duration`, `symptomText`, `reply` (strings) and
 `classifierOk` (boolean). The Node Repetition Limit is raised from 3 to 10 so a patient can go round the
@@ -128,24 +136,20 @@ The API key stays the same, so it only has to be entered once.
 
 Failed calls show up in the Studio logs as `classifier error <status>`.
 
-| Log | Cause |
-|---|---|
-| `classifier error 401` | `CLASSIFIER_API_KEY` is missing or wrong |
-| `classifier error 404` or 530 | `CLASSIFIER_URL` still points at an old tunnel address |
-| `classifier error 422` | The text is shorter than 5 or longer than 1,000 characters |
-| `classifier error 503` | The classifier is running without a trained model |
-| Timeout or connection error | The classifier or the tunnel is not running |
+- `classifier error 401`: `CLASSIFIER_API_KEY` is missing or wrong.
+- `classifier error 404` or 530: `CLASSIFIER_URL` still points at an old tunnel address.
+- `classifier error 422`: the text is shorter than 5 or longer than 1,000 characters.
+- `classifier error 503`: the classifier is running without a trained model.
+- Timeout or connection error: the classifier or the tunnel is not running.
 
 ## Test conversations
 
-| Complaint / other symptoms | Reply |
-|---|---|
-| chest pain and breathlessness when I walk / sweating | Cardiology, 84 % confidence |
-| itchy red patches on my arms / none | Dermatology, 79 % confidence |
-| I feel tired / none | Not sure: three departments to choose from |
-| Emergency question answered Yes | The emergency message, then the conversation ends |
+- "chest pain and breathlessness when I walk", then "sweating": Cardiology, 84 % confidence.
+- "itchy red patches on my arms", then "none": Dermatology, 79 % confidence.
+- "I feel tired", then "none": not sure, with three departments to choose from.
+- Emergency question answered Yes: the emergency message, then the conversation ends.
 
-The Cardiology conversation was run on the published bot. The Dermatology and "I feel tired" rows were checked by
+The Cardiology conversation was run on the published bot. The Dermatology and "I feel tired" cases were checked by
 running the card's code against the classifier API outside Botpress.
 
 ## Known limitations
