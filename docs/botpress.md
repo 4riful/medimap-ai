@@ -1,8 +1,15 @@
-# Botpress bot
+# The chat assistant (Botpress)
+
+[Back to the overview](../README.md)
 
 The chat assistant is a Botpress Cloud bot (named HealthAssistant in the Botpress account). It asks the patient
 three questions, sends the answers to the classifier API, and replies with a department and a link to book a doctor
 there. Botpress hosts the bot, so its workflow lives in the Botpress account; this page records how it is built.
+
+People don't type tidy symptom lists, so the bot asks for the main complaint and the other symptoms separately,
+after an emergency check.
+
+![The Botpress conversation](diagrams/botpress-flow.png)
 
 ## Conversation
 
@@ -97,15 +104,25 @@ Workflow variables: `mainComplaint`, `otherSymptoms`, `duration`, `symptomText`,
 "describe something else" loop several times. The bot is published on the Webchat channel, and the patient site
 embeds it with `@botpress/webchat` using `VITE_BOTPRESS_CLIENT_ID`.
 
-## When the tunnel address changes
+## How Botpress reaches the classifier on a local machine
 
-A free Cloudflare quick tunnel gets a new address every time it starts. After a restart:
+Botpress runs in the cloud and the classifier runs on a local machine. A free Cloudflare quick tunnel
+(`symptom_classifier/tunnel.sh`) gives the classifier a public HTTPS address without opening any ports. The API key
+keeps out anyone else who finds the address.
 
-1. Start the classifier, then run `./tunnel.sh` in `symptom_classifier/`. Wait about a minute for the new address to
-   start answering, and check `GET <address>/health`.
-2. In Botpress, set `CLASSIFIER_URL` to the new address.
-3. Open the Execute Code card and save it again, then publish. Without this step the emulator kept calling the old
+![How Botpress reaches the classifier through the tunnel](diagrams/tunnel.png)
+
+This is a demo with no budget, so it uses the free quick tunnel and no paid hosting or domain. The cost is that the
+address changes every time the tunnel starts, for example after a reboot. After each restart:
+
+1. Start the classifier, then run `./tunnel.sh` in `symptom_classifier/`. It prints the new address and saves it in
+   `.tunnel-url`.
+2. Wait about a minute, then check that `<address>/health` answers.
+3. In Botpress, paste the address into the `CLASSIFIER_URL` configuration variable.
+4. Open the Execute Code card and save it again, then publish. Without this step the bot keeps calling the old
    address.
+
+The API key stays the same, so it only has to be entered once.
 
 ## Troubleshooting
 
@@ -132,5 +149,3 @@ Failed calls show up in the Studio logs as `classifier error <status>`.
 
 - The booking links point to `localhost:5173`, so they only work on the machine running the website.
 - If the bot can't read a Yes/No answer, the emergency question falls through to the symptom questions.
-- Three nodes still have default names (`Standard1` to `Standard3`), and the classifier node keeps its original
-  spelling.
