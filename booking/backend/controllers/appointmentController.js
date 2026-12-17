@@ -5,6 +5,7 @@ import { formatSlot } from "../utils/dateFormatter.js";
 import {
   dedupe,
   fitsWorkingHours,
+  hospitalNow,
   normalizeUTC,
   sameMs
 } from "../utils/slotHelper.js";
@@ -16,6 +17,7 @@ export const bookAppointment = async (req, res, next) => {
     const slotUtc = normalizeUTC(slot);
 
     if (isNaN(slotUtc.getTime())) return res.status(400).json({ success: false, message: "Bad slot" });
+    if (slotUtc < hospitalNow()) return res.status(400).json({ success: false, message: "The slot is in the past" });
     const doctor = await Doctor.findById(docId);
     if (!doctor) return res.status(404).json({ success: false, message: "Doctor not found" });
     if (!fitsWorkingHours(slotUtc, doctor.workingHours)) {
@@ -78,6 +80,7 @@ export const cancelAppointment = async (req, res, next) => {
     const appt = await Appointment.findById(appointmentId);
     if (!appt) return res.status(404).json({ success: false, message: "Appointment not found" });
     if (appt.status === "cancelled") return res.status(400).json({ success: false, message: "Already cancelled" });
+    if (appt.status === "completed") return res.status(400).json({ success: false, message: "A completed appointment cannot be cancelled" });
 
     const isUser = req.user && appt.userId.toString() === req.user.id;
     const isDoctor = req.doctor && appt.docId.toString() === req.doctor.id;
@@ -122,6 +125,11 @@ export const completeAppointment = async (req, res, next) => {
       return res
         .status(400)
         .json({ success: false, message: "Already completed" });
+    }
+    if (appt.status !== "booked") {
+      return res
+        .status(400)
+        .json({ success: false, message: "Only booked appointments can be completed" });
     }
 
     const isDoctor = req.doctor && appt.docId.toString() === req.doctor.id;
@@ -181,23 +189,43 @@ export const getAllAppointments = async (req, res, next) => {
   }
 };
 
+// Admin edit of an appointment. Only the status can change; patient, doctor, slot, fee and
+// payment are fixed. Cancelling and completing go through the same handlers as the doctor's
+// buttons, so the slot is released, earnings are recorded and both people are notified.
 export const updateAppointment = async (req, res, next) => {
-  try {
-    const { appointmentId } = req.params;
-    const updates = { ...req.body };
-    delete updates._id;
-    delete updates.userId;
-    delete updates.docId;
+  const { status } = req.body;
+  if (status === "cancelled") return cancelAppointment(req, res, next);
+  if (status === "completed") return completeAppointment(req, res, next);
+  if (status !== "booked") {
+    return res.status(400).json({ success: false, message: "Status must be booked, cancelled or completed" });
+  }
 
-    const appt = await Appointment.findByIdAndUpdate(
-      appointmentId,
-      { $set: updates },
-      { new: true, runValidators: true }
-    );
+  try {
+    const appt = await Appointment.findById(req.params.appointmentId);
     if (!appt) return res.status(404).json({ success: false, message: "Appointment not found" });
+    if (appt.status === "booked") return res.json({ success: true, message: "Appointment is already booked", appointment: appt });
+    if (appt.status === "completed") {
+      return res.status(400).json({ success: false, message: "A completed appointment cannot be reopened" });
+    }
+    if (appt.slot < hospitalNow()) {
+      return res.status(400).json({ success: false, message: "The slot is in the past" });
+    }
+
+    // Restore a cancelled appointment, if nobody has taken the slot since
+    appt.status = "booked";
+    await appt.save();
+
+    const doctor = await Doctor.findById(appt.docId);
+    if (doctor) {
+      doctor.availableSlots = doctor.availableSlots.filter(av => !sameMs(av, appt.slot));
+      await doctor.save();
+    }
+    await Notification.create({ recipient: appt.userId, recipientType: "User", title: "Appointment Restored", message: `Your appointment on ${formatSlot(appt.slot)} is booked again.` });
+    await Notification.create({ recipient: appt.docId, recipientType: "Doctor", title: "Appointment Restored", message: `The appointment on ${formatSlot(appt.slot)} is booked again.` });
 
     res.json({ success: true, message: "Appointment updated successfully", appointment: appt });
   } catch (err) {
+    if (err.code === 11000) return res.status(400).json({ success: false, message: "The slot has been booked by someone else" });
     next(err);
   }
 };
@@ -249,6 +277,9 @@ export const rescheduleAppointment = async (req, res, next) => {
     if (isNaN(newSlot.getTime())) {
       return res.status(400).json({ success: false, message: "Invalid date format for slot" });
     }
+    if (newSlot < hospitalNow()) {
+      return res.status(400).json({ success: false, message: "The slot is in the past" });
+    }
 
     const doctor = await Doctor.findById(appt.docId);
     if (!doctor) {
@@ -279,6 +310,7 @@ export const rescheduleAppointment = async (req, res, next) => {
     await doctor.save();
 
     appt.slot = newSlot;
+    appt.reminderSent = false; // the new time gets its own reminder
     await appt.save();
 
     await Notification.create({

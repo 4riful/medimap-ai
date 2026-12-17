@@ -3,8 +3,10 @@ import nodemailer from "nodemailer";
 const APP_NAME = process.env.APP_NAME || "MediMap AI";
 const BRAND_COLOR = process.env.BRAND_COLOR || "#5B7ABA";
 
-export const sendVerificationMail = async (to, link) => {
-  const transporter = nodemailer.createTransport({
+export const smtpConfigured = () => Boolean(process.env.SMTP_HOST);
+
+const createTransport = () =>
+  nodemailer.createTransport({
     host: process.env.SMTP_HOST,
     port: process.env.SMTP_PORT,
     secure: process.env.SMTP_SECURE === "true",
@@ -14,8 +16,30 @@ export const sendVerificationMail = async (to, link) => {
     }
   });
 
+const sender = () => `"${APP_NAME}" <${process.env.SMTP_FROM || process.env.SMTP_USER}>`;
+
+const escapeHtml = text =>
+  String(text).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+
+export const sendReminderMail = async (to, { patientName, doctorName, when }) => {
+  await createTransport().sendMail({
+    from: sender(),
+    to,
+    subject: `Reminder: your appointment on ${when}`,
+    html: `
+      <h2>Appointment reminder</h2>
+      <p>Hello ${escapeHtml(patientName)},</p>
+      <p>This is a reminder of your appointment with ${escapeHtml(doctorName)} on <strong>${escapeHtml(when)}</strong>.</p>
+      <p>If you can't come, please reschedule or cancel it from My Appointments on ${escapeHtml(APP_NAME)}.</p>
+    `
+  });
+};
+
+export const sendVerificationMail = async (to, link) => {
+  const transporter = createTransport();
+
   await transporter.sendMail({
-    from: `"${APP_NAME}" <${process.env.SMTP_FROM || process.env.SMTP_USER}>`,
+    from: sender(),
     to,
     subject: "Verify your email",
     html: `

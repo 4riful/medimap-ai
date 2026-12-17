@@ -26,7 +26,9 @@ const appointmentSchema = new mongoose.Schema(
       enum: ["booked", "cancelled", "completed"],
       default: "booked"
     },
-    payment: { type: Boolean, default: false }
+    payment: { type: Boolean, default: false },
+    // Set once the reminder before the visit has been sent (see utils/reminders.js)
+    reminderSent: { type: Boolean, default: false }
   },
   { timestamps: true }
 );

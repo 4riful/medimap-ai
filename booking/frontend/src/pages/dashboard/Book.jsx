@@ -21,10 +21,11 @@ const FALLBACK_WH   = {                 // default working‑hours if doctor has
 const STEPS = ["Department", "Doctor", "Schedule", "Confirm"];
 
 /* ── helpers ──────────────────────────────────────────────── */
-// "2025-04-18" -> "Friday", read in the hospital time zone
+// "2025-04-18" -> "Friday". The date string is parsed as midnight UTC, so it is read in UTC;
+// reading it in the hospital zone would give the previous day west of Greenwich.
 const weekdayOf = iso => new Date(iso).toLocaleDateString("en-US", {
   weekday: "long",
-  timeZone: config.timeZone
+  timeZone: "UTC"
 });
 
 /**

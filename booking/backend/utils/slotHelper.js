@@ -40,3 +40,15 @@ export function fitsWorkingHours(dateUtc, working) {
   e.setUTCHours(he, me, 0, 0);
   return dateUtc >= s && dateUtc < e;
 }
+
+// The hospital's current wall-clock time, stored in the UTC fields like a slot. Comparing a slot
+// with this (not with `new Date()`) tells whether it is in the past, whatever the server's zone.
+export function hospitalNow(timeZone = process.env.TIME_ZONE || "UTC", now = new Date()) {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-US", {
+      timeZone, hourCycle: "h23",
+      year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit"
+    }).formatToParts(now).map(p => [p.type, p.value])
+  );
+  return new Date(Date.UTC(+parts.year, +parts.month - 1, +parts.day, +parts.hour, +parts.minute, +parts.second));
+}

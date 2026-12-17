@@ -11,7 +11,7 @@ import { formatSlotDate, formatSlotTime } from "../../components/doctor/format";
 import { buttonStyles } from "../../components/doctor/styles";
 import { PageHeader } from "../../components/doctor/ui";
 import { DoctorContext } from "../../context/DoctorContext";
-import { normalizeUTC, SLICE_MINUTES } from "../../utils/slotHelper";
+import { hospitalNow, normalizeUTC, SLICE_MINUTES } from "../../utils/slotHelper";
 
 // Theme FullCalendar through its CSS variables and a few element selectors (dark card, readable text)
 const calendarTheme = [
@@ -54,7 +54,7 @@ export default function DoctorSlots() {
   const headers = useMemo(() => ({ Authorization: `Bearer ${dToken}` }), [dToken]);
 
   const timeUntil = useCallback(iso => {
-    const diff = normalizeUTC(iso).getTime() - Date.now();
+    const diff = normalizeUTC(iso).getTime() - hospitalNow(config.timeZone).getTime();
     const m = Math.round(diff / 60000);
     if (m < 0) return "in the past";
     if (m < 60) return `in ${m}m`;
@@ -211,7 +211,10 @@ export default function DoctorSlots() {
         <FullCalendar
           ref={calendarRef}
           plugins={[timeGridPlugin, interactionPlugin]}
-          timeZone={config.timeZone}
+          // Slots hold the hospital's wall-clock time in UTC fields, so the calendar runs in UTC
+          // and its "now" is the hospital's current time
+          timeZone="UTC"
+          now={() => hospitalNow(config.timeZone)}
           initialView={narrow ? "timeGridDay" : "timeGridWeek"}
           headerToolbar={
             narrow

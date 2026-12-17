@@ -5,6 +5,7 @@ import Doctor from "../models/doctorModel.js";
 import {
   SLICE_MINUTES,
   HORIZON_DAYS,
+  hospitalNow,
   normalizeUTC,
   dedupe,
   sameMs,
@@ -197,11 +198,11 @@ export const getPublicDoctorSlots = async (req, res, next) => {
     let windowStart, windowEnd;
     if (req.query.start) {
       windowStart = new Date(req.query.start);
-      windowStart.setHours(0,0,0,0);
+      windowStart.setUTCHours(0,0,0,0);
     }
     if (req.query.end) {
       windowEnd = new Date(req.query.end);
-      windowEnd.setHours(23,59,59,999);
+      windowEnd.setUTCHours(23,59,59,999);
     }
 
     const blockedSet = new Set(
@@ -212,8 +213,10 @@ export const getPublicDoctorSlots = async (req, res, next) => {
       .select("slot");
     const bookedSet = new Set(bookedDocs.map(a => normalizeUTC(a.slot).getTime()));
 
+    // Days start from the hospital's today, and slots that have already started are left out
     const out = [];
-    const today = new Date();
+    const now = hospitalNow();
+    const today = new Date(now);
     today.setUTCHours(0,0,0,0);
 
     for (let day=0; day<HORIZON_DAYS; day++) {
@@ -231,7 +234,8 @@ export const getPublicDoctorSlots = async (req, res, next) => {
       limit.setUTCHours(he, me, 0, 0);
 
       while (slice < limit) {
-        if ((!windowStart || slice >= windowStart) &&
+        if (slice >= now &&
+            (!windowStart || slice >= windowStart) &&
             (!windowEnd   || slice <= windowEnd)) {
           const t = slice.getTime();
           let status = "available";

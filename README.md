@@ -12,7 +12,7 @@ that department on the same website.
 What each user can do:
 
 - Patients register with email verification, chat with the assistant, book an appointment from a doctor's free
-  slots, reschedule or cancel it, edit their profile and read notifications.
+  slots, reschedule or cancel it, get a reminder the day before, edit their profile and read notifications.
 - Doctors see their appointments, mark them completed or cancel them, set their working hours, block slots and
   edit their profile.
 - Admins manage departments, doctors and patients, see and cancel any appointment, view statistics and send
@@ -107,7 +107,7 @@ python src/train.py
 
 # 2. Configure and install the booking app
 cd ../booking
-cp backend/.env.example backend/.env  # MONGODB_URI, JWT_SECRET, CLOUDINARY_*, optional SMTP_*
+cp backend/.env.example backend/.env  # MONGODB_URI, JWT_SECRET, TIME_ZONE, CLOUDINARY_*, optional SMTP_*
 cp frontend/.env.example frontend/.env
 cp admin-frontend/.env.example admin-frontend/.env
 (cd backend && npm install) && (cd frontend && npm install) && (cd admin-frontend && npm install)
@@ -130,9 +130,9 @@ Sign in to the staff site at `localhost:5174` and add departments named exactly 
 ("Cardiology", "ENT", ...), so that the chat links find them. Then add doctors to those departments. Without SMTP
 settings, a new patient's verification link is printed in the API log.
 
-The classifier has 27 tests that run without the trained model (`python -m pytest -q` in `symptom_classifier/`).
-GitHub Actions runs them on every pull request and on pushes to main, with ESLint and a production build for both sites and a syntax check of the
-API.
+The classifier has 27 tests that run without the trained model (`python -m pytest -q` in `symptom_classifier/`),
+and the booking API has 21 tests that use an in-memory MongoDB (`npm test` in `booking/backend/`). GitHub Actions
+runs both on every pull request and on pushes to main, with ESLint and a production build for both sites.
 
 ## Repository structure
 

@@ -8,6 +8,7 @@ import doctorModel from "../models/doctorModel.js";
 import userModel from "../models/userModel.js";
 import Admin from "../models/adminModel.js";
 import Department from "../models/departmentModel.js";
+import { removeAccountData } from "../utils/accountCleanup.js";
 
 // Creates the first admin account; refused once any admin exists
 export const registerAdmin = async (req, res) => {
@@ -274,7 +275,8 @@ export const deleteDoctor = async (req, res) => {
     if (!doctor) {
       return res.status(404).json({ success: false, message: "Doctor not found" });
     }
-    res.json({ success: true, message: "Doctor deleted successfully" });
+    const { cancelled } = await removeAccountData(doctor, "Doctor");
+    res.json({ success: true, message: "Doctor deleted successfully", cancelledAppointments: cancelled });
   } catch (error) {
     console.error("deleteDoctor error:", error);
     res.status(500).json({ success: false, message: error.message });
@@ -348,39 +350,65 @@ export const getUserById = async (req, res) => {
   }
 };
 
+// Fields an admin may change on a patient. Anything else in the request (emailVerified,
+// verification tokens, _id, timestamps) is ignored.
+const USER_FIELDS = ["name", "email", "phone", "gender", "dob", "bloodtype"];
+const ADDRESS_FIELDS = ["line1", "line2", "city", "state", "zipCode"];
+
 export const updateUser = async (req, res) => {
   try {
     const { id } = req.params;
+    const updates = {};
+    for (const field of USER_FIELDS) {
+      if (req.body[field] !== undefined) updates[field] = String(req.body[field]).trim();
+    }
+    if (updates.name === "") {
+      return res.status(400).json({ success: false, message: "Name cannot be empty" });
+    }
+    if (updates.email !== undefined) {
+      if (!validator.isEmail(updates.email)) {
+        return res.status(400).json({ success: false, message: "Please enter a valid email" });
+      }
+      const taken = await userModel.exists({ email: updates.email, _id: { $ne: id } });
+      if (taken) return res.status(400).json({ success: false, message: "Email is already in use" });
+    }
+    if (updates.dob === "") updates.dob = null;
 
-    if (req.body.address && typeof req.body.address === "string" && req.body.address.trim()) {
-      try {
-        req.body.address = JSON.parse(req.body.address);
-      } catch {
+    if (req.body.address !== undefined && req.body.address !== "") {
+      let address = req.body.address;
+      if (typeof address === "string") {
+        try {
+          address = JSON.parse(address);
+        } catch {
+          return res.status(400).json({ success: false, message: "Invalid address format" });
+        }
+      }
+      if (!address || typeof address !== "object") {
+        return res.status(400).json({ success: false, message: "Invalid address format" });
+      }
+      for (const field of ADDRESS_FIELDS) {
+        if (address[field] !== undefined) updates[`address.${field}`] = String(address[field]);
+      }
+    }
+
+    if (req.body.password) {
+      if (String(req.body.password).length < 8) {
         return res
           .status(400)
-          .json({ success: false, message: "Invalid address format" });
+          .json({ success: false, message: "Password must be at least 8 characters" });
       }
+      updates.password = await bcrypt.hash(String(req.body.password), 10);
     }
 
     if (req.file) {
       const uploadResult = await cloudinary.uploader.upload(req.file.path, {
         resource_type: "image",
       });
-      req.body.image = uploadResult.secure_url;
-    }
-
-    if (req.body.password) {
-      if (req.body.password.length < 8) {
-        return res
-          .status(400)
-          .json({ success: false, message: "Password must be at least 8 characters" });
-      }
-      const salt = await bcrypt.genSalt(10);
-      req.body.password = await bcrypt.hash(req.body.password, salt);
+      updates.image = uploadResult.secure_url;
     }
 
     const updatedUser = await userModel
-      .findByIdAndUpdate(id, req.body, { new: true })
+      .findByIdAndUpdate(id, { $set: updates }, { new: true, runValidators: true })
       .select("-password");
 
     if (!updatedUser) {
@@ -399,7 +427,8 @@ export const deleteUser = async (req, res) => {
     const { id } = req.params;
     const deletedUser = await userModel.findByIdAndDelete(id);
     if (!deletedUser) return res.status(404).json({ success: false, message: "User not found" });
-    res.json({ success: true, message: "User deleted successfully" });
+    const { cancelled } = await removeAccountData(deletedUser, "User");
+    res.json({ success: true, message: "User deleted successfully", cancelledAppointments: cancelled });
   } catch (error) {
     console.error("deleteUser error:", error);
     res.status(500).json({ success: false, message: error.message });
