@@ -13,8 +13,8 @@ admins and doctors, and one Express API on MongoDB. The code is in [`booking/`](
 ## User roles and permissions
 
 - Visitor (patient site): browse departments and doctors, chat with the assistant, register.
-- Patient (patient site, `/dashboard`): book, reschedule and cancel appointments, edit their profile, read
-  notifications.
+- Patient (patient site, `/dashboard`): book, reschedule and cancel appointments, get a reminder the day before,
+  edit their profile, read notifications.
 - Doctor (staff site): see their appointments, mark them completed or cancel them, set working hours, block
   slots.
 - Admin (staff site): manage departments, doctors and patients, see all appointments and statistics, change an
@@ -40,8 +40,8 @@ missing account. Before that, the other person in each upcoming booking gets a n
 
 ## Booking logic
 
-- Free slots are computed on request from the doctor's working hours, in 30-minute steps for the next 14 days,
-  minus blocked slots and slots with a booked appointment.
+- The slot list is computed on request from the doctor's working hours, in 30-minute steps for the next 14 days.
+  Each slot is marked available, blocked by the doctor, or booked, and the patient can pick only available ones.
 - A unique index on `(docId, slot)` that only counts booked appointments stops double booking, even when two
   patients click at the same moment. A cancelled slot can be booked again.
 - Slots that have already started are not offered, and the API refuses to book or move an appointment into the
@@ -79,7 +79,7 @@ emails, earnings and slot data.
 
 ## Testing
 
-`npm test` in `booking/backend/` runs 21 API tests against an in-memory MongoDB, so no database setup is needed.
+`npm test` in `booking/backend/` runs 22 API tests against an in-memory MongoDB, so no database setup is needed.
 They cover booking rules (past, outside working hours, double booking, fee), cancel and reschedule permissions,
-the slot list, the two admin edit endpoints, account deletion, reminders and the time-zone helpers. CI runs them
+the slot list, the two admin edit endpoints, the doctor's own profile edit, account deletion, reminders and the time-zone helpers. CI runs them
 on every pull request and push to main.

@@ -149,3 +149,22 @@ describe("deleting accounts", () => {
     assert.equal(await Notification.countDocuments({ recipient: doctor._id }), 1);
   });
 });
+
+describe("POST /api/doctor/update-profile", () => {
+  it("lets a doctor edit their profile but not their email or earnings, and needs an 8-character password", async () => {
+    const doctor = await makeDoctor();
+    const auth = tokenFor("doctor", doctor._id);
+    const short = await request(app).post("/api/doctor/update-profile").set("Authorization", auth).send({ password: "123" });
+    assert.equal(short.status, 400);
+
+    const res = await request(app)
+      .post("/api/doctor/update-profile")
+      .set("Authorization", auth)
+      .send({ about: "Updated", email: "new@test.local", earnings: 9999 });
+    assert.equal(res.status, 200);
+    const saved = await Doctor.findById(doctor._id);
+    assert.equal(saved.about, "Updated");
+    assert.equal(saved.email, doctor.email);
+    assert.equal(saved.earnings, 0);
+  });
+});

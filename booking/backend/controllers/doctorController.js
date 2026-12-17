@@ -259,6 +259,9 @@ export const updateDoctorProfile = async (req, res) => {
       SELF_EDITABLE.filter(key => req.body[key] !== undefined).map(key => [key, req.body[key]])
     );
     if (req.body.password) {
+      if (String(req.body.password).length < 8) {
+        return res.status(400).json({ success: false, message: "Password must be at least 8 characters" });
+      }
       const salt = await bcrypt.genSalt(10);
       updates.password = await bcrypt.hash(req.body.password, salt);
     }

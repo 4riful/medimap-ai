@@ -131,7 +131,7 @@ Sign in to the staff site at `localhost:5174` and add departments named exactly 
 settings, a new patient's verification link is printed in the API log.
 
 The classifier has 27 tests that run without the trained model (`python -m pytest -q` in `symptom_classifier/`),
-and the booking API has 21 tests that use an in-memory MongoDB (`npm test` in `booking/backend/`). GitHub Actions
+and the booking API has 22 tests that use an in-memory MongoDB (`npm test` in `booking/backend/`). GitHub Actions
 runs both on every pull request and on pushes to main, with ESLint and a production build for both sites.
 
 ## Repository structure
