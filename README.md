@@ -5,8 +5,18 @@
 ![Node](https://img.shields.io/badge/node-20-green)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
-A patient describes how they feel to a chat assistant. A fine-tuned Bio_ClinicalBERT model suggests which hospital
-department should see them, and the patient books a doctor in that department on the same website.
+MediMap AI is a hospital appointment system with symptom-based triage. A patient describes their symptoms to a chat
+assistant, a fine-tuned Bio_ClinicalBERT model suggests the hospital department, and the patient books a doctor in
+that department on the same website.
+
+What each user can do:
+
+- Patients register with email verification, chat with the assistant, book an appointment from a doctor's free
+  slots, reschedule or cancel it, edit their profile and read notifications.
+- Doctors see their appointments, mark them completed or cancel them, set their working hours, block slots and
+  edit their profile.
+- Admins manage departments, doctors and patients, see and cancel any appointment, view statistics and send
+  notifications to doctors.
 
 The system has three components that run as separate services:
 
@@ -24,17 +34,11 @@ The system has three components that run as separate services:
 
 - [System architecture](#system-architecture)
 - [End-to-end user flow](#end-to-end-user-flow)
+- [Detailed documentation](#detailed-documentation)
 - [Model performance summary](#model-performance-summary)
 - [Local setup](#local-setup)
 - [Repository structure](#repository-structure)
 - [Limitations](#limitations)
-
-Detailed documentation:
-
-- [Symptom classifier: methodology and results](docs/ml.md)
-- [Botpress chat assistant](docs/botpress.md)
-- [Booking application](docs/booking.md)
-- [Model comparison experiment](experiments/model-comparison/)
 
 ## System architecture
 
@@ -55,8 +59,25 @@ the booking app through the link in the bot's reply.
 
 ![End-to-end user flow](docs/diagrams/journey.png)
 
-The bot's reply links to the booking page with the department already chosen. A patient who isn't signed in is sent
-to the sign-in page and then back to the same link.
+The flow is a chain of requests and responses, shown top to bottom. It has one loop: after a reply the bot asks
+"Describe something else?", and Yes repeats steps 2 to 6. The link in the reply opens the booking page with the
+department already chosen. A patient who isn't signed in is sent to the sign-in page and then back to the same
+link.
+
+## Detailed documentation
+
+Each layer has its own page, listed in the order a request passes through them:
+
+1. [Botpress chat assistant](docs/botpress.md): the layer the patient talks to. Conversation flow, how the webchat
+   is embedded in the patient site, and how the bot reaches the classifier through the tunnel.
+2. [Booking application](docs/booking.md): the backend and the two websites. User roles, API architecture, data
+   model, booking logic and authentication.
+3. [Symptom classifier: methodology and results](docs/ml.md): dataset, preprocessing, model selection, training,
+   evaluation and inference logic.
+4. [Model comparison experiment](experiments/model-comparison/): the BERT, DistilBERT and ClinicalBERT runs behind
+   the model selection.
+5. [Classifier commands and reports](symptom_classifier/README.md): how to run each pipeline step, with the
+   generated metrics and figures in [`reports/`](symptom_classifier/reports/).
 
 ## Model performance summary
 

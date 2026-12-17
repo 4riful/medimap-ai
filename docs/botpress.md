@@ -2,7 +2,7 @@
 
 [Back to the overview](../README.md)
 
-Contents: [Conversation flow](#conversation-flow) ·
+Contents: [Integration architecture](#integration-architecture) · [Conversation flow](#conversation-flow) ·
 [Classifier integration](#classifier-integration-execute-code-card) · [Configuration](#configuration) ·
 [Tunnel setup](#tunnel-setup-connecting-botpress-cloud-to-the-local-classifier) ·
 [Troubleshooting](#troubleshooting) · [Test conversations](#test-conversations) ·
@@ -11,6 +11,28 @@ Contents: [Conversation flow](#conversation-flow) ·
 The chat assistant is a Botpress Cloud bot (named HealthAssistant in the Botpress account). It asks the patient
 three questions, sends the answers to the classifier API, and replies with a department and a link to book a doctor
 there. Botpress hosts the bot, so its workflow lives in the Botpress account; this page records how it is built.
+
+## Integration architecture
+
+Botpress is not part of the booking code. The patient site only embeds its chat window, and the bot itself runs in
+Botpress Cloud. The bot reaches the classifier on the local machine through a Cloudflare tunnel.
+
+![Botpress integration architecture](diagrams/botpress-integration.png)
+
+1. The patient site's home page renders the `@botpress/webchat` React component
+   (`booking/frontend/src/components/public/ChatWidget.jsx`). The component connects the patient's browser straight
+   to Botpress Cloud, using the bot's client ID from `VITE_BOTPRESS_CLIENT_ID`. Without that variable the chat is
+   hidden.
+2. Botpress Cloud runs the workflow. When the questions are answered it reaches the Execute Code card.
+3. The card sends `POST /classify` with the `X-API-Key` header to the public address in `CLASSIFIER_URL`.
+4. Cloudflare passes the request down the tunnel to `cloudflared` on the local machine.
+5. `cloudflared` forwards it to the classifier on `localhost:8000`, which checks the key and answers.
+6. The answer goes back the same way. The card turns it into a reply with a booking link, and Botpress shows it in
+   the webchat.
+7. The patient clicks the link. It opens the Book page of the patient site, which talks to the booking API. The
+   booking API never talks to Botpress or to the classifier.
+
+## Conversation flow
 
 People don't type tidy symptom lists, so the bot asks for the main complaint and the other symptoms separately,
 after an emergency check.
@@ -114,11 +136,22 @@ embeds it with `@botpress/webchat` using `VITE_BOTPRESS_CLIENT_ID`.
 
 ## Tunnel setup: connecting Botpress Cloud to the local classifier
 
-Botpress runs in the cloud and the classifier runs on a local machine. A free Cloudflare quick tunnel
-(`symptom_classifier/tunnel.sh`) gives the classifier a public HTTPS address without opening any ports. The API key
-keeps out anyone else who finds the address.
+Botpress runs in the cloud and cannot see `localhost`. The classifier needs a public HTTPS address, and a free
+Cloudflare quick tunnel provides one.
 
-![Tunnel architecture](diagrams/tunnel.png)
+![Cloudflare quick tunnel: setup and request path](diagrams/tunnel.png)
+
+How the forwarding works:
+
+- `tunnel.sh` starts `cloudflared` on the local machine. It refuses to start unless the classifier is running and
+  `CLASSIFIER_API_KEY` is set.
+- `cloudflared` opens an outbound connection to Cloudflare and keeps it open. No port is opened on the local
+  machine or the router.
+- Cloudflare assigns a random public address, `https://<random>.trycloudflare.com`. `tunnel.sh` prints it and
+  saves it in `.tunnel-url`.
+- A request to that address arrives at Cloudflare, travels down the open connection to `cloudflared`, and is
+  forwarded to `http://localhost:8000`. The response returns the same way.
+- Anyone who learns the address can reach the API, so `/classify` requires the `X-API-Key` header.
 
 This is a demo with no budget, so it uses the free quick tunnel and no paid hosting or domain. The cost is that the
 address changes every time the tunnel starts, for example after a reboot. After each restart:
