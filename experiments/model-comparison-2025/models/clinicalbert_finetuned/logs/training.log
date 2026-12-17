@@ -1,0 +1,21 @@
+2025-05-12 02:20:13,712 [INFO] === Starting training ===
+2025-05-12 02:20:13,717 [INFO] Loaded 219 train / 47 val samples.
+2025-05-12 02:20:53,594 [INFO] Training complete in 0:00:33.199622
+2025-05-12 02:41:29,054 [INFO] === Starting training ===
+2025-05-12 02:41:29,058 [INFO] Loaded 219 train / 47 val samples.
+2025-05-12 02:42:06,923 [INFO] Training complete in 0:00:32.920045
+2025-05-12 03:51:56,623 [INFO] === Starting training ===
+2025-05-12 03:51:56,625 [INFO] Loaded 219 train / 47 val samples.
+2025-05-12 03:52:35,762 [INFO] Training complete in 0:00:33.988124
+2025-05-12 03:57:25,448 [INFO] === Starting training ===
+2025-05-12 03:57:25,450 [INFO] Loaded 219 train / 47 val samples.
+2025-05-12 04:00:07,560 [INFO] Training complete in 0:02:37.394323
+2025-05-14 11:07:03,528 [INFO] === Starting training ===
+2025-05-14 11:07:03,535 [INFO] Loaded 219 train / 47 val samples.
+2025-05-14 11:08:39,537 [INFO] Training complete in 0:00:32.540717
+2025-05-14 11:12:08,928 [INFO] === Starting training ===
+2025-05-14 11:12:08,932 [INFO] Loaded 219 train / 47 val samples.
+2025-05-14 11:25:25,063 [INFO] === Starting training ===
+2025-05-14 11:25:25,066 [INFO] Loaded 219 train / 47 val samples.
+2025-05-14 11:27:03,459 [INFO] Training finished in 0:00:36.126396
+2025-05-14 11:27:03,808 [INFO] Validation curves saved under /root/projects/test/models/clinicalbert_finetuned/plots

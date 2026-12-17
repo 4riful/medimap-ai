@@ -1,0 +1,22 @@
+# MediMap AI symptom classifier: runtime dependencies.
+# Versions are the ones the code was tested with (Python 3.10, CPU).
+# Only direct dependencies are listed; pip installs what they need.
+
+# Model training and inference
+torch==2.14.1            # CPU-only install: pip install torch==2.14.1 --index-url https://download.pytorch.org/whl/cpu
+transformers==5.11.0
+accelerate==1.14.0       # required by the Hugging Face Trainer
+safetensors==0.8.0
+
+# Data preparation, evaluation and the baseline model
+pandas==2.3.3
+numpy==2.2.6
+scikit-learn==1.7.2
+
+# API
+fastapi==0.162.5
+uvicorn==0.44.0
+pydantic==2.13.4
+
+# Configuration (.env files)
+python-dotenv==1.2.2

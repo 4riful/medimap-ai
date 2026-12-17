@@ -1,0 +1,101 @@
+/* Outfit is the brand font on both the patient site and this admin/doctor site */
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    color-scheme: dark;
+  }
+
+  html,
+  body {
+    @apply bg-nord-bg text-nord-light antialiased;
+  }
+
+  /* A soft indigo glow at the top of every page so the background isn't one flat colour */
+  body {
+    background-image: radial-gradient(
+      ellipse 80% 50% at 50% -10%,
+      theme('colors.indigo.500 / 12%'),
+      transparent 70%
+    );
+    background-attachment: fixed;
+  }
+
+  * {
+    font-family: 'Outfit', ui-sans-serif, system-ui, sans-serif;
+  }
+
+  /* Visible keyboard focus everywhere; mouse clicks don't show the ring */
+  :focus-visible {
+    outline: 2px solid theme('colors.nord-accent');
+    outline-offset: 2px;
+  }
+}
+
+/* Global dark mode styles */
+body.dark {
+  @apply bg-nord-bg text-nord-light;
+}
+
+/* Slim, dark scrollbars instead of hidden ones, so long lists still show they scroll */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: theme('colors.slate.600') transparent;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: theme('colors.slate.600');
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: theme('colors.slate.500');
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Calendar container */
+.fc {
+  background: theme('colors.slate.800');
+  color: theme('colors.nord-light');
+}
+
+/* Buttons */
+.fc-button {
+  background: theme('colors.slate.700') !important;
+  color: theme('colors.nord-light') !important;
+  border: none !important;
+}
+.fc-button:hover,
+.fc-button:focus,
+.fc-button-active {
+  background: theme('colors.slate.600') !important;
+}
+
+/* Column headers */
+.fc-col-header-cell-cushion {
+  color: theme('colors.nord-light') !important;
+}
+
+/* Grid lines */
+.fc .fc-timegrid-slot-lane-frame,
+.fc .fc-scrollgrid-section > td {
+  border-color: theme('colors.slate.700') !important;
+}

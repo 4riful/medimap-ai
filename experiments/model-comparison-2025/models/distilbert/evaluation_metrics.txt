@@ -1,0 +1,36 @@
+Accuracy: 0.6667
+
+                  precision    recall  f1-score   support
+
+      Cardiology       0.50      0.50      0.50         4
+     Dermatology       1.00      1.00      1.00         2
+             ENT       1.00      0.33      0.50         3
+   Endocrinology       0.50      0.80      0.62         5
+Gastroenterology       1.00      1.00      1.00         4
+General Medicine       1.00      0.50      0.67         6
+      Hematology       1.00      0.33      0.50         3
+       Neurology       0.57      1.00      0.73         4
+     Orthopedics       1.00      0.67      0.80         3
+      Pediatrics       1.00      0.33      0.50         3
+     Pulmonology       0.67      0.86      0.75         7
+       Radiology       0.33      0.50      0.40         4
+
+        accuracy                           0.67        48
+       macro avg       0.80      0.65      0.66        48
+    weighted avg       0.77      0.67      0.66        48
+
+
+Confusion Matrix:
+                  Cardiology  Dermatology  ENT  Endocrinology  Gastroenterology  General Medicine  Hematology  Neurology  Orthopedics  Pediatrics  Pulmonology  Radiology
+Cardiology                 2            0    0              1                 0                 0           0          0            0           0            0          1
+Dermatology                0            2    0              0                 0                 0           0          0            0           0            0          0
+ENT                        0            0    1              0                 0                 0           0          2            0           0            0          0
+Endocrinology              0            0    0              4                 0                 0           0          0            0           0            0          1
+Gastroenterology           0            0    0              0                 4                 0           0          0            0           0            0          0
+General Medicine           0            0    0              2                 0                 3           0          0            0           0            0          1
+Hematology                 1            0    0              0                 0                 0           1          0            0           0            1          0
+Neurology                  0            0    0              0                 0                 0           0          4            0           0            0          0
+Orthopedics                0            0    0              0                 0                 0           0          1            2           0            0          0
+Pediatrics                 0            0    0              0                 0                 0           0          0            0           1            1          1
+Pulmonology                1            0    0              0                 0                 0           0          0            0           0            6          0
+Radiology                  0            0    0              1                 0                 0           0          0            0           0            1          2

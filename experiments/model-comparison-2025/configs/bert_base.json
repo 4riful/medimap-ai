@@ -1,0 +1,8 @@
+{
+  "MODEL_NAME": "bert-base-uncased",
+  "TOKENIZER_NAME": "bert-base-uncased",
+  "MODEL_DIR": "models/bert_base",
+  "NUM_EPOCHS": 10,
+  "BATCH_SIZE": 8,
+  "LEARNING_RATE": 2e-5
+}

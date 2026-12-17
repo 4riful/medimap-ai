@@ -1,0 +1,7 @@
+# Trained model (≈400 MB) and generated splits: recreate with the pipeline in README.md
+models/
+data/processed/
+logs/
+
+# Current quick-tunnel address, written by tunnel.sh
+.tunnel-url
