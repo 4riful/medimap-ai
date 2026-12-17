@@ -1,0 +1,9 @@
+{
+    "MODEL_NAME": "distilbert-base-uncased",
+    "TOKENIZER_NAME": "distilbert-base-uncased",
+    "MODEL_DIR": "models/distilbert",
+    "NUM_EPOCHS": 10,
+    "BATCH_SIZE": 8,
+    "LEARNING_RATE": 2e-5
+  }
+  

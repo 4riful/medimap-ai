@@ -1,0 +1,16 @@
+2025-05-12 02:21:00,939 [INFO] === Starting training ===
+2025-05-12 02:21:00,941 [INFO] Loaded 219 train / 47 val samples.
+2025-05-12 02:21:37,139 [INFO] Training complete in 0:00:32.829362
+2025-05-12 02:42:14,197 [INFO] === Starting training ===
+2025-05-12 02:42:14,200 [INFO] Loaded 219 train / 47 val samples.
+2025-05-12 02:42:50,141 [INFO] Training complete in 0:00:32.554147
+2025-05-12 03:52:42,236 [INFO] === Starting training ===
+2025-05-12 03:52:42,238 [INFO] Loaded 219 train / 47 val samples.
+2025-05-12 03:55:23,363 [INFO] Training complete in 0:02:38.054244
+2025-05-12 04:00:14,786 [INFO] === Starting training ===
+2025-05-12 04:00:14,788 [INFO] Loaded 219 train / 47 val samples.
+2025-05-12 04:02:56,393 [INFO] Training complete in 0:02:38.312968
+2025-05-14 11:21:14,960 [INFO] === Starting training ===
+2025-05-14 11:21:14,966 [INFO] Loaded 219 train / 47 val samples.
+2025-05-14 11:22:09,872 [INFO] Training finished in 0:00:33.759733
+2025-05-14 11:22:10,367 [INFO] Validation curves saved under models/bert_base/plots
