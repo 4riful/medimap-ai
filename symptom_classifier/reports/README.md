@@ -6,6 +6,24 @@ Evaluation results for the fine-tuned ClinicalBERT classifier and the TF-IDF bas
 python src/report.py   # needs the trained model and data/processed/ (see ../README.md)
 ```
 
+## Results
+
+| Model | Accuracy | Macro F1 | Weighted F1 | Top-3 accuracy |
+|---|---|---|---|---|
+| Bio_ClinicalBERT, fine-tuned | 69.2 % (18 of 26) | 0.677 | 0.667 | 92.3 % (24 of 26) |
+| TF-IDF + logistic regression (baseline) | 57.7 % (15 of 26) | 0.564 | 0.557 | not measured |
+
+| Model confidence | Test rows | Top guess right |
+|---|---|---|
+| 0.7 or more | 16 | 13 (81 %) |
+| 0.3 to 0.7 | 10 | 5 (50 %) |
+| below 0.3 | 0 | |
+
+The best epoch was 17 (validation loss 0.974). Data: 171 rows after cleaning, split 119 / 26 / 26 over ten
+departments.
+
+## Files
+
 | File | What it shows |
 |---|---|
 | `metrics.json` | Accuracy, macro F1 and weighted F1 for both models, top-3 accuracy, best epoch, dataset sizes at each step, thresholds, and how often each confidence tier is right |
