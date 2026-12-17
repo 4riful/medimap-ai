@@ -148,8 +148,9 @@ The confidence score is what decides how the bot words its answer, so it was che
 
 ![Confidence vs correctness](../symptom_classifier/reports/figures/confidence_vs_correctness.png)
 
-Above 0.7 the top guess is usually right, so the bot gives one department. Below 0.7 it's a coin flip, but the right
-department is almost always in the top three, so the bot shows three options.
+Above 0.7 the top guess is usually right, so the bot gives one department. Between 0.3 and 0.7 it's a coin flip,
+but the right department is almost always in the top three, so the bot shows three options. No test row fell below
+0.3. In that case the model's answer is not used and keyword rules give one rough guess.
 
 With 26 test rows, one row is worth about 4 points of accuracy. The baseline's 5-fold cross-validation on the 145
 training and validation rows (55.9 % ± 7.4 %, printed by `src/baseline.py`) shows how much a score moves between splits, so read the numbers above as rough.

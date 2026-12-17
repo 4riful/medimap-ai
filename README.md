@@ -87,8 +87,9 @@ Bio_ClinicalBERT, chosen over BERT-base and DistilBERT. The data is derived from
 
 - Test accuracy is 69 %, against 58 % for a TF-IDF and logistic regression baseline.
 - The right department is among the model's top three for 92 % of test rows.
-- When the model's confidence is at least 0.7 it gives one department. Below that it gives a short list to choose
-  from.
+- The answer depends on the model's confidence. At 0.7 or more the bot names one department. Between 0.3 and 0.7
+  it shows the three most likely departments. If no department reaches 0.3, simple keyword rules give one rough
+  guess.
 
 The test set has 26 rows, so read these numbers as rough. The full methodology and all figures are in
 [docs/ml.md](docs/ml.md).
