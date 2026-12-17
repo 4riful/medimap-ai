@@ -5,18 +5,10 @@
 ![Node](https://img.shields.io/badge/node-20-green)
 [![License: MIT](https://img.shields.io/badge/license-MIT-lightgrey)](LICENSE)
 
-MediMap AI is a hospital appointment system with symptom-based triage. A patient describes their symptoms to a chat
-assistant, a fine-tuned Bio_ClinicalBERT model suggests the hospital department, and the patient books a doctor in
-that department on the same website.
-
-What each user can do:
-
-- Patients register with email verification, chat with the assistant, book an appointment from a doctor's free
-  slots, reschedule or cancel it, get a reminder the day before, edit their profile and read notifications.
-- Doctors see their appointments, mark them completed or cancel them, set their working hours, block slots and
-  edit their profile.
-- Admins manage departments, doctors and patients, see and cancel any appointment, view statistics and send
-  notifications to doctors.
+MediMap AI is a hospital appointment system with symptom-based triage. Patients describe their symptoms to a chat
+assistant, a fine-tuned Bio_ClinicalBERT model suggests a department, and they book, reschedule or cancel a doctor
+there, with a reminder the day before. Doctors manage their appointments, working hours and blocked slots. Admins
+manage departments, doctors, patients and all appointments, and see statistics.
 
 ![Chat assistant suggesting Cardiology on the patient site](docs/images/chat.png)
 
