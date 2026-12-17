@@ -67,7 +67,7 @@ src/
   fallback.py            keyword rules for when the model is unsure
 tests/                   pytest suite (decision rule, API, preprocessing)
 reports/                 committed evaluation results
-data/raw/symptoms.csv    the dataset (315 rows)
+data/raw/symptoms.csv    the dataset (315 rows, derived from SymbiPredict, CC BY 4.0)
 app.py                   FastAPI service
 tunnel.sh                Cloudflare quick tunnel for Botpress
 ```
