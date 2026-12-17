@@ -346,13 +346,10 @@ every push, together with ESLint and a production build for both sites and a syn
 
 ## Limitations
 
-- Only 171 rows after cleaning (119 for training), all tidy symptom lists. Real patients write differently, so expect lower accuracy on
-  free text.
+- Only 171 rows after cleaning (119 for training), all tidy symptom lists. Real patients write differently, so
+  expect lower accuracy on free text.
 - No age, sex or medical history, and no urgency detection beyond the bot's fixed emergency question.
 - General Medicine, the department for vague complaints, is the one the model gets wrong.
-- Department names must match between the classifier and the booking app.
-- Not production-ready: CORS is open, there is no rate limiting, tokens are kept in `localStorage`, and the quick
-  tunnel address changes on restart.
 
 Possible next steps: more and messier training data, calibrating the confidence (temperature scaling) and tuning
 the thresholds on validation data, and cross-validating the fine-tuned model on a GPU.
