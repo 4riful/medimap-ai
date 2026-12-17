@@ -1,0 +1,63 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  classifier:
+    name: Classifier (tests)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: symptom_classifier
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+      - name: Install dependencies (CPU-only PyTorch)
+        run: |
+          pip install torch --index-url https://download.pytorch.org/whl/cpu
+          pip install -r requirements.txt -r requirements-dev.txt
+      - name: Run tests (no trained model needed)
+        run: python -m pytest -q
+
+  web:
+    name: Web apps (lint + build)
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        app: [frontend, admin-frontend]
+    defaults:
+      run:
+        working-directory: booking/${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: booking/${{ matrix.app }}/package-lock.json
+      - run: npm ci
+      - run: npx eslint src
+      - run: npx vite build
+
+  backend:
+    name: Booking API (syntax check)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: booking/backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+          cache-dependency-path: booking/backend/package-lock.json
+      - run: npm ci
+      - name: Check every module parses
+        run: find . -name '*.js' -not -path './node_modules/*' -print0 | xargs -0 -n1 node --check
