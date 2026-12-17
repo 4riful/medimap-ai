@@ -1,0 +1,136 @@
+# Botpress bot
+
+The chat assistant is a Botpress Cloud bot (named HealthAssistant in the Botpress account). It asks the patient
+three questions, sends the answers to the classifier API, and replies with a department and a link to book a doctor
+there. Botpress hosts the bot, so its workflow lives in the Botpress account; this page records how it is built.
+
+## Conversation
+
+| Node | What it does |
+|---|---|
+| `Greeting_Node` | Says the bot is a demo and not a diagnosis, then asks a Yes/No emergency question: severe chest pain, severe difficulty breathing, fainting, signs of a stroke, or heavy bleeding. |
+| `Standard1` | On Yes: "Please call your local emergency number or go to the nearest emergency department now." The conversation ends. |
+| `Symptom_Collection_Node` | On No: three free-text questions, saved to `mainComplaint`, `otherSymptoms` and `duration`. |
+| `API_call_to_symtomps_classifier` | An Execute Code card that calls `POST /classify` and writes the reply. |
+| `Result-to-User` | Shows the reply, then asks "Would you like to describe something else?" |
+| `Standard2` | On Yes: clears the answers and goes back to the questions. |
+| `Standard3` | On No: "Take care!" and the conversation ends. |
+
+The three questions:
+
+1. What is bothering you most? Describe it in your own words.
+2. Any other symptoms? (for example fever, cough, rash, pain somewhere). Say 'none' if not.
+3. How long has this been going on? (for example: today, a few days, about a week, longer)
+
+The department always comes from the API response. No LLM picks or rewords it.
+
+## The Execute Code card
+
+```js
+const clean = s => (s || '').toString().trim()
+const isNone = s => /^(no|none|nothing|nope|n\/a)\.?$/i.test(clean(s))
+const parts = [clean(workflow.mainComplaint)]
+if (clean(workflow.otherSymptoms) && !isNone(workflow.otherSymptoms)) parts.push(clean(workflow.otherSymptoms))
+// The duration is not sent: the model was trained on symptom lists, and extra words lower its accuracy
+workflow.symptomText = parts.filter(Boolean).join(', ').slice(0, 1000)
+
+const base = (env.BOOKING_URL || '').replace(/\/+$/, '')
+const link = dep => `[See ${dep} doctors](${base}/dashboard/book?department=${encodeURIComponent(dep)})`
+const pct = c => `${Math.round((c || 0) * 100)}%`
+
+try {
+  const { data } = await axios.post(
+    `${env.CLASSIFIER_URL.replace(/\/+$/, '')}/classify`,
+    { symptoms: workflow.symptomText.length >= 5 ? workflow.symptomText : `${workflow.symptomText} symptoms` },
+    { headers: { 'Content-Type': 'application/json', 'X-API-Key': env.CLASSIFIER_API_KEY }, timeout: 20000 }
+  )
+  workflow.classifierOk = true
+  if (data.source === 'keywords') {
+    workflow.reply = `This is only a rough guess, but **${data.department}** may be a good place to start.\n\n${link(data.department)}`
+  } else if (!data.fallback && data.department) {
+    workflow.reply = `Based on what you told me, **${data.department}** looks like the right department (${pct(data.confidence)} confidence).\n\n${link(data.department)}`
+  } else {
+    const list = (data.top_predictions || []).map((p, i) => `${i + 1}. **${p.department}** (${pct(p.confidence)}): ${link(p.department)}`).join('\n')
+    workflow.reply = `I'm not sure, but these departments might fit (most likely first):\n\n${list}\n\nIf none feels right, **General Medicine** is a safe place to start.`
+  }
+} catch (err) {
+  workflow.classifierOk = false
+  workflow.reply = `Sorry, I can't suggest a department right now. You can still choose one yourself here: [Book an appointment](${base}/dashboard/book)`
+  console.log('classifier error', err.response?.status, err.message)
+}
+workflow.reply += `\n\n_This is an automated suggestion from a demo model, not medical advice._`
+```
+
+How the reply is worded:
+
+| API response | Reply |
+|---|---|
+| `source: "model"`, `fallback: false` (top confidence ≥ 0.7) | One department with its confidence |
+| `fallback: true` | "I'm not sure", the top three departments with percentages, and General Medicine as a safe start |
+| `source: "keywords"` | One department as a rough guess, no percentage |
+| Error or timeout | An apology and a link to the booking page |
+
+`Standard2` resets the answers before the loop:
+
+```js
+workflow.mainComplaint = ''
+workflow.otherSymptoms = ''
+workflow.duration = ''
+workflow.symptomText = ''
+workflow.reply = ''
+```
+
+Why the duration is left out: in testing, "itchy red patches on my arms" gave Dermatology at 79 %, but
+"itchy red patches on my arms, for a week" dropped it to 60 % and the bot answered "not sure". The question is still
+asked because it makes the conversation feel natural.
+
+## Settings
+
+| Configuration variable | Value |
+|---|---|
+| `CLASSIFIER_URL` | The `https://….trycloudflare.com` address printed by `symptom_classifier/tunnel.sh`, no trailing slash |
+| `CLASSIFIER_API_KEY` | The `CLASSIFIER_API_KEY` from `symptom_classifier/.env`. Type it into Botpress yourself; never commit it. |
+| `BOOKING_URL` | `http://localhost:5173` |
+
+Workflow variables: `mainComplaint`, `otherSymptoms`, `duration`, `symptomText`, `reply` (strings) and
+`classifierOk` (boolean). The Node Repetition Limit is raised from 3 to 10 so a patient can go round the
+"describe something else" loop several times. The bot is published on the Webchat channel, and the patient site
+embeds it with `@botpress/webchat` using `VITE_BOTPRESS_CLIENT_ID`.
+
+## When the tunnel address changes
+
+A free Cloudflare quick tunnel gets a new address every time it starts. After a restart:
+
+1. Start the classifier, then run `./tunnel.sh` in `symptom_classifier/`. Wait about a minute for the new address to
+   start answering, and check `GET <address>/health`.
+2. In Botpress, set `CLASSIFIER_URL` to the new address.
+3. Open the Execute Code card and save it again, then publish. Without this step the emulator kept calling the old
+   address.
+
+## Troubleshooting
+
+Failed calls show up in the Studio logs as `classifier error <status>`.
+
+| Log | Cause |
+|---|---|
+| `classifier error 401` | `CLASSIFIER_API_KEY` is missing or wrong |
+| `classifier error 404` or 530 | `CLASSIFIER_URL` still points at an old tunnel address |
+| `classifier error 422` | The text is shorter than 5 or longer than 1,000 characters |
+| `classifier error 503` | The classifier is running without a trained model |
+| Timeout or connection error | The classifier or the tunnel is not running |
+
+## Test conversations
+
+| Complaint / other symptoms | Reply |
+|---|---|
+| chest pain and breathlessness when I walk / sweating | Cardiology, 84 % confidence (also checked on the published bot) |
+| itchy red patches on my arms / none | Dermatology, 79 % confidence |
+| I feel tired / none | Not sure: three departments to choose from |
+| Emergency question answered Yes | The emergency message, then the conversation ends |
+
+## Known limitations
+
+- The booking links point to `localhost:5173`, so they only work on the machine running the website.
+- If the bot can't read a Yes/No answer, the emergency question falls through to the symptom questions.
+- Three nodes still have default names (`Standard1` to `Standard3`), and the classifier node keeps its original
+  spelling.
