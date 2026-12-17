@@ -18,12 +18,6 @@ What each user can do:
 - Admins manage departments, doctors and patients, see and cancel any appointment, view statistics and send
   notifications to doctors.
 
-The system has three components that run as separate services:
-
-- `symptom_classifier/`: the ML model, its training pipeline and a FastAPI inference service
-- a Botpress chat assistant that collects the symptoms and calls the classifier
-- `booking/`: a React patient site, a React staff site for admins and doctors, an Express API and MongoDB
-
 ![Chat assistant suggesting Cardiology on the patient site](docs/images/chat.png)
 
 > [!WARNING]
@@ -52,21 +46,21 @@ The system has three components that run as separate services:
 - Patient site (`booking/frontend/`, port 5173): React 18, Vite, Tailwind CSS and `@botpress/webchat`.
 - Staff site (`booking/admin-frontend/`, port 5174): React 18, Vite, Tailwind CSS, FullCalendar and Chart.js.
 
-The booking app never calls the classifier. Botpress calls it through a Cloudflare tunnel, and the patient reaches
-the booking app through the link in the bot's reply.
+The five services run separately. The booking app never calls the classifier: the chat window on the patient site
+talks to Botpress Cloud, and Botpress calls the classifier through a Cloudflare tunnel. The only thing that ties
+the bot's answer to the booking app is the link in its reply, which opens the Book page for that department.
 
 ## End-to-end user flow
 
 ![End-to-end user flow](docs/diagrams/journey.png)
 
-The flow is a chain of requests and responses, shown top to bottom. It has one loop: after a reply the bot asks
-"Describe something else?", and Yes repeats steps 2 to 6. The link in the reply opens the booking page with the
-department already chosen. A patient who isn't signed in is sent to the sign-in page and then back to the same
+The flow has one loop: after a reply the bot asks "Describe something else?", and Yes repeats steps 2 to 6. The
+link in the reply opens the Book page with the department already chosen. A patient who isn't signed in is sent to the sign-in page and then back to the same
 link.
 
 ## Detailed documentation
 
-Each layer has its own page, listed in the order a request passes through them:
+Each part has its own page:
 
 1. [Botpress chat assistant](docs/botpress.md): the layer the patient talks to. Conversation flow, how the webchat
    is embedded in the patient site, and how the bot reaches the classifier through the tunnel.
@@ -96,8 +90,10 @@ The test set has 26 rows, so read these numbers as rough. The full methodology a
 
 ## Local setup
 
-Requirements: Python 3.10+, Node.js 20, MongoDB (local or Atlas), a Cloudinary account for image uploads, and
-`cloudflared` if you want the chat assistant to work.
+Requirements: Python 3.10+, Node.js 20, MongoDB (local or Atlas) and a Cloudinary account for image uploads. The
+chat assistant is optional. It also needs `cloudflared` and a Botpress Cloud bot built as described in
+[docs/botpress.md](docs/botpress.md), with its client ID in `VITE_BOTPRESS_CLIENT_ID` in `frontend/.env`. Without
+it the sites work and the chat button is hidden.
 
 ```bash
 # 1. Train the classifier (about 20 minutes on a CPU)
@@ -123,9 +119,16 @@ cp admin-frontend/.env.example admin-frontend/.env
 ../symptom_classifier/tunnel.sh
 ```
 
-Then create the first admin with `POST /api/admin/register` (it only works while no admin exists), sign in to the
-staff site, and add departments named exactly like the classifier's labels ("Cardiology", "ENT", ...) so the chat
-links find them. Without SMTP settings, the verification link is printed in the API log.
+Then create the first admin. The endpoint only works while no admin exists:
+
+```bash
+curl -X POST localhost:4000/api/admin/register -H "Content-Type: application/json" \
+     -d '{"name": "Admin", "email": "admin@example.com", "password": "at-least-8-characters"}'
+```
+
+Sign in to the staff site at `localhost:5174` and add departments named exactly like the classifier's labels
+("Cardiology", "ENT", ...), so that the chat links find them. Then add doctors to those departments. Without SMTP
+settings, a new patient's verification link is printed in the API log.
 
 The classifier has 27 tests that run without the trained model (`python -m pytest -q` in `symptom_classifier/`).
 GitHub Actions runs them on every pull request and on pushes to main, with ESLint and a production build for both sites and a syntax check of the
@@ -162,7 +165,8 @@ API.
 - Only 171 rows after cleaning (119 for training), all tidy symptom lists. Real patients write differently, so
   expect lower accuracy on free text.
 - No age, sex or medical history, and no urgency detection beyond the bot's fixed emergency question.
-- General Medicine, the department for vague complaints, is the one the model gets wrong.
+- The model gets every General Medicine test row wrong. That is the department for vague complaints such as fever
+  and fatigue.
 
 Possible next steps: more and messier training data, calibrating the confidence (temperature scaling) and tuning
 the thresholds on validation data, and cross-validating the fine-tuned model on a GPU.
