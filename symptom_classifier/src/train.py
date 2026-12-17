@@ -1,32 +1,40 @@
 """
 train.py
-Trains a ClinicalBERT model to classify symptoms into hospital departments.
+--------
+Fine-tunes Bio_ClinicalBERT to classify symptom text into hospital departments with the
+Hugging Face Trainer. Validation loss is checked every epoch; training stops early when it
+stops improving and the best checkpoint is kept in models/clinicalbert_finetuned/, together
+with trainer_state.json (the per-epoch history that src/report.py plots).
+
+Run:  python src/train.py
 """
 
+import logging
 import os
+import shutil
 import sys
 import warnings
-import logging
 from datetime import datetime
+
 import pandas as pd
 import torch
+from sklearn.metrics import accuracy_score, precision_recall_fscore_support
 from torch.utils.data import Dataset
 from transformers import (
-    AutoTokenizer,
     AutoModelForSequenceClassification,
-    TrainingArguments,
+    AutoTokenizer,
+    DataCollatorWithPadding,
+    EarlyStoppingCallback,
     Trainer,
-    DataCollatorWithPadding
+    TrainerCallback,
+    TrainingArguments,
 )
-from sklearn.metrics import accuracy_score, precision_recall_fscore_support
 
-# Suppress warnings related to deprecated features
 warnings.filterwarnings("ignore", category=UserWarning, module="torch")
 
-# Ensure the project root is in the Python path
-sys.path.append(os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
-
-from src.config import (
+# Put the project root FIRST on the path, so our `src` package wins over any other installed `src`
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
+from src.config import (  # noqa: E402
     PROCESSED_DATA_DIR,
     MODEL_DIR,
     MODEL_NAME,
@@ -36,25 +44,39 @@ from src.config import (
     LEARNING_RATE,
     MAX_SEQ_LENGTH,
     SAVE_TOTAL_LIMIT,
-    LOAD_BEST_MODEL_AT_END
+    LOAD_BEST_MODEL_AT_END,
+    EARLY_STOPPING_PATIENCE,
 )
 
-# === Logging Configuration ===
-log_file = os.path.join(MODEL_DIR, "logs", "training.log")
-os.makedirs(os.path.dirname(log_file), exist_ok=True)
+LOG_DIR = MODEL_DIR / "logs"
+LOG_DIR.mkdir(parents=True, exist_ok=True)
 logging.basicConfig(
     level=logging.INFO,
     format="%(asctime)s [%(levelname)s] %(message)s",
-    handlers=[
-        logging.StreamHandler(sys.stdout),
-        logging.FileHandler(log_file)
-    ]
+    handlers=[logging.StreamHandler(sys.stdout), logging.FileHandler(LOG_DIR / "training.log")],
 )
 logger = logging.getLogger(__name__)
+# Hugging Face downloads log every HTTP request at INFO; keep the training log about training
+logging.getLogger("httpx").setLevel(logging.WARNING)
 
-# === Dataset Definition ===
+
+class EpochLogger(TrainerCallback):
+    """Write one line per epoch to training.log, so the log tells the story of the run."""
+
+    last_epoch = None
+
+    def on_evaluate(self, args, state, control, metrics=None, **kwargs):
+        # The final trainer.evaluate() re-scores the kept checkpoint; log_metrics() reports that one
+        if metrics and state.epoch != self.last_epoch:
+            self.last_epoch = state.epoch
+            logger.info(
+                f"Epoch {state.epoch:>4.1f}  val_loss {metrics['eval_loss']:.4f}  "
+                f"val_acc {metrics['eval_accuracy']:.4f}  val_f1 {metrics['eval_f1']:.4f}"
+            )
+
+
 class SymptomDataset(Dataset):
-    """ Custom PyTorch Dataset for symptom classification. """
+    """Tokenises one symptom text per item and attaches its label."""
     def __init__(self, texts, labels, tokenizer, max_length=128):
         self.texts = texts
         self.labels = labels
@@ -82,46 +104,37 @@ class SymptomDataset(Dataset):
         encoding["labels"] = torch.tensor(label, dtype=torch.long)
         return encoding
 
-# === Metric Computation ===
+
 def compute_metrics(eval_pred):
-    """ Computes accuracy, precision, recall, and F1-score. """
+    """Accuracy plus weighted precision, recall and F1 on the validation set."""
     logits, labels = eval_pred
     preds = logits.argmax(axis=-1)
     acc = accuracy_score(labels, preds)
     prec, rec, f1, _ = precision_recall_fscore_support(labels, preds, average="weighted", zero_division=0)
     return {"accuracy": acc, "precision": prec, "recall": rec, "f1": f1}
 
-def log_metrics(metrics, epoch):
-    """ Logs evaluation metrics for each epoch. """
-    logger.info(f"Epoch {epoch} Evaluation Metrics:")
+
+def log_metrics(metrics):
+    """Log the validation metrics of the kept (best) checkpoint."""
+    logger.info("Validation metrics of the best checkpoint:")
     logger.info(f"  Loss:       {metrics['eval_loss']:.4f}")
     logger.info(f"  Accuracy:   {metrics['eval_accuracy']:.2%}")
     logger.info(f"  Precision:  {metrics['eval_precision']:.4f}")
     logger.info(f"  Recall:     {metrics['eval_recall']:.4f}")
     logger.info(f"  F1 Score:   {metrics['eval_f1']:.4f}")
 
-# === Main Training Process ===
 def main():
-    logger.info("Starting training process...")
-
-    # === Load Train and Validation Data ===
-    train_path = os.path.join(PROCESSED_DATA_DIR, "train.csv")
-    val_path = os.path.join(PROCESSED_DATA_DIR, "val.csv")
-    
     try:
-        train_df = pd.read_csv(train_path)
-        val_df = pd.read_csv(val_path)
-    except Exception as e:
-        logger.error(f"Error loading CSV files: {e}")
+        train_df = pd.read_csv(PROCESSED_DATA_DIR / "train.csv")
+        val_df = pd.read_csv(PROCESSED_DATA_DIR / "val.csv")
+    except FileNotFoundError as e:
+        logger.error(f"{e}. Run src/data_preprocessing.py first.")
         sys.exit(1)
-
     logger.info(f"Loaded {len(train_df)} training samples and {len(val_df)} validation samples.")
 
-    # === Initialize Tokenizer ===
     logger.info(f"Initializing tokenizer from {TOKENIZER_NAME}...")
     tokenizer = AutoTokenizer.from_pretrained(TOKENIZER_NAME)
 
-    # === Create Dataset Objects ===
     train_dataset = SymptomDataset(
         texts=train_df["symptoms"].tolist(),
         labels=train_df["label"].tolist(),
@@ -135,10 +148,8 @@ def main():
         max_length=MAX_SEQ_LENGTH
     )
 
-    # === Data Collator ===
     data_collator = DataCollatorWithPadding(tokenizer)
 
-    # === Load ClinicalBERT Model ===
     num_unique_labels = train_df["label"].nunique()
     logger.info(f"Loading model {MODEL_NAME} with {num_unique_labels} labels...")
     model = AutoModelForSequenceClassification.from_pretrained(
@@ -146,7 +157,6 @@ def main():
         num_labels=num_unique_labels
     )
 
-    # === Set Up Training Arguments ===
     training_args = TrainingArguments(
         output_dir=MODEL_DIR,
         num_train_epochs=NUM_EPOCHS,
@@ -159,7 +169,7 @@ def main():
         load_best_model_at_end=LOAD_BEST_MODEL_AT_END,
         metric_for_best_model="eval_loss",
         greater_is_better=False,
-        logging_dir=os.path.join(MODEL_DIR, "logs"),
+        logging_dir=LOG_DIR,
         fp16=torch.cuda.is_available(),
         logging_steps=50
     )
@@ -171,33 +181,46 @@ def main():
     logger.info(f"  Save total limit: {SAVE_TOTAL_LIMIT}")
     logger.info(f"  Using GPU: {torch.cuda.is_available()}")
 
-    # === Create the Trainer ===
+    # Stop when validation loss has not improved for EARLY_STOPPING_PATIENCE epochs in a row.
+    # The callback needs the best checkpoint to be reloaded at the end, so it is only
+    # used when LOAD_BEST_MODEL_AT_END is on. Set the patience to 0 to turn it off.
+    callbacks = [EpochLogger()]
+    if LOAD_BEST_MODEL_AT_END and EARLY_STOPPING_PATIENCE > 0:
+        callbacks.append(EarlyStoppingCallback(early_stopping_patience=EARLY_STOPPING_PATIENCE))
+        logger.info(f"  Early stopping patience: {EARLY_STOPPING_PATIENCE} epochs")
+    else:
+        logger.info("  Early stopping: off")
+
     trainer = Trainer(
         model=model,
         args=training_args,
         train_dataset=train_dataset,
         eval_dataset=val_dataset,
         data_collator=data_collator,
-        compute_metrics=compute_metrics
+        compute_metrics=compute_metrics,
+        callbacks=callbacks
     )
 
-    # === Start Training ===
     start_time = datetime.now()
     logger.info(f"Training started at: {start_time}")
     trainer.train()
     end_time = datetime.now()
 
-    # === Final Evaluation ===
-    final_metrics = trainer.evaluate()
-    log_metrics(final_metrics, NUM_EPOCHS)
+    log_metrics(trainer.evaluate())
 
-    # === Save the Best Model ===
     logger.info(f"Saving best model to: {MODEL_DIR}")
     trainer.save_model(MODEL_DIR)
 
-    duration = end_time - start_time
-    logger.info(f"Training completed successfully at {end_time}")
-    logger.info(f"Total training duration: {duration}")
+    # Keep the per-epoch history next to the model, then delete the intermediate checkpoints:
+    # they duplicate the saved weights and add the optimizer state (over 1 GB), which is only
+    # needed to resume an interrupted run.
+    trainer.state.save_to_json(str(MODEL_DIR / "trainer_state.json"))
+    for checkpoint in MODEL_DIR.glob("checkpoint-*"):
+        shutil.rmtree(checkpoint, ignore_errors=True)
+        logger.info(f"Removed intermediate checkpoint {checkpoint.name}")
+
+    logger.info(f"Training completed at {end_time} (duration {end_time - start_time})")
+
 
 if __name__ == "__main__":
     main()

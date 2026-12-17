@@ -1,0 +1,18 @@
+Bio_ClinicalBERT, fine-tuned: test set (26 rows)
+
+                  precision    recall  f1-score   support
+
+      Cardiology       0.60      1.00      0.75         3
+     Dermatology       0.50      1.00      0.67         1
+             ENT       1.00      1.00      1.00         2
+   Endocrinology       0.33      0.33      0.33         3
+Gastroenterology       0.50      0.50      0.50         2
+General Medicine       0.00      0.00      0.00         3
+      Hematology       0.67      0.67      0.67         3
+       Neurology       1.00      1.00      1.00         3
+     Orthopedics       1.00      1.00      1.00         2
+     Pulmonology       1.00      0.75      0.86         4
+
+        accuracy                           0.69        26
+       macro avg       0.66      0.72      0.68        26
+    weighted avg       0.67      0.69      0.67        26

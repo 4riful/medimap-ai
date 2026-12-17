@@ -1,86 +1,60 @@
 """
 config.py
 ---------
-Central configuration for the Symptom Classifier Project.
-Supports both environment variables and hardcoded defaults.
+Central configuration for the MediMap AI symptom classifier. Every value can be overridden
+with an environment variable or a .env file (see .env.example).
 """
 
 import os
 from pathlib import Path
-from typing import List
 
-# Load environment variables
 try:
     from dotenv import load_dotenv
     load_dotenv()
 except ImportError:
     pass
 
-# === Base Paths ===
-BASE_DIR = Path(__file__).parent.parent
+# === Paths ===
+BASE_DIR = Path(__file__).resolve().parent.parent
 RAW_DATA_DIR = Path(os.getenv("RAW_DATA_DIR", BASE_DIR / "data" / "raw"))
 PROCESSED_DATA_DIR = Path(os.getenv("PROCESSED_DATA_DIR", BASE_DIR / "data" / "processed"))
 MODEL_DIR = Path(os.getenv("MODEL_DIR", BASE_DIR / "models" / "clinicalbert_finetuned"))
-LOG_DIR = Path(os.getenv("LOG_DIR", BASE_DIR / "logs"))
 
-# Create directories if they don't exist
-for directory in [RAW_DATA_DIR, PROCESSED_DATA_DIR, MODEL_DIR, LOG_DIR]:
+for directory in (RAW_DATA_DIR, PROCESSED_DATA_DIR, MODEL_DIR):
     directory.mkdir(parents=True, exist_ok=True)
 
-# === Model & Tokenizer ===
+# === Branding ===
+APP_NAME: str = os.getenv("APP_NAME", "MediMap AI")
+
+# === Model and tokenizer ===
 MODEL_NAME: str = os.getenv("MODEL_NAME", "emilyalsentzer/Bio_ClinicalBERT")
 TOKENIZER_NAME: str = os.getenv("TOKENIZER_NAME", MODEL_NAME)
 
-# === Training Hyperparameters ===
+# === Training ===
 NUM_EPOCHS: int = int(os.getenv("NUM_EPOCHS", 50))
 BATCH_SIZE: int = int(os.getenv("BATCH_SIZE", 8))
 LEARNING_RATE: float = float(os.getenv("LEARNING_RATE", 2e-5))
 MAX_SEQ_LENGTH: int = int(os.getenv("MAX_SEQ_LENGTH", 128))
 SAVE_TOTAL_LIMIT: int = int(os.getenv("SAVE_TOTAL_LIMIT", 1))
-WARMUP_STEPS: int = int(os.getenv("WARMUP_STEPS", 100))
-WEIGHT_DECAY: float = float(os.getenv("WEIGHT_DECAY", 0.01))
-
-# === Checkpoint Configs ===
-SAVE_STRATEGY: str = os.getenv("SAVE_STRATEGY", "epoch")
-EVALUATION_STRATEGY: str = os.getenv("EVALUATION_STRATEGY", "epoch")
 LOAD_BEST_MODEL_AT_END: bool = os.getenv("LOAD_BEST_MODEL_AT_END", "true").lower() == "true"
+# Stop when validation loss has not improved for this many epochs in a row (0 = off)
 EARLY_STOPPING_PATIENCE: int = int(os.getenv("EARLY_STOPPING_PATIENCE", 3))
 
-# === Inference Thresholds ===
+# === Inference thresholds (see src/inference.py) ===
 HIGH_CONFIDENCE_THRESHOLD: float = float(os.getenv("HIGH_CONFIDENCE_THRESHOLD", 0.7))
 LOW_CONFIDENCE_THRESHOLD: float = float(os.getenv("LOW_CONFIDENCE_THRESHOLD", 0.3))
 
-# === Department Labels ===
-DEPARTMENT_LABELS: List[str] = [
-    "Cardiology",
-    "Dermatology",
-    "ENT",
-    "Endocrinology",
-    "Gastroenterology",
-    "General Medicine",
-    "Neurology",
-    "Orthopedics",
-    "Pediatrics",
-    "Pulmonology",
-    "Radiology",
-    "Hematology",
-]
-
-# === API Configuration ===
-API_HOST: str = os.getenv("API_HOST", "0.0.0.0")
-API_PORT: int = int(os.getenv("API_PORT", 8000))
-API_DEBUG: bool = os.getenv("API_DEBUG", "false").lower() == "true"
+# === API ===
 MAX_SYMPTOM_LENGTH: int = int(os.getenv("MAX_SYMPTOM_LENGTH", 1000))
 MIN_SYMPTOM_LENGTH: int = int(os.getenv("MIN_SYMPTOM_LENGTH", 5))
-API_RATE_LIMIT: int = int(os.getenv("API_RATE_LIMIT", 100))  # requests per minute
+# Shared secret for POST /classify. Empty = no key needed (fine on localhost).
+# Set it whenever the API is reachable from the internet (e.g. through a Cloudflare tunnel for Botpress);
+# callers then send it in the X-API-Key header.
+CLASSIFIER_API_KEY: str = os.getenv("CLASSIFIER_API_KEY", "")
 
-# === Logging ===
-LOG_LEVEL: str = os.getenv("LOG_LEVEL", "INFO")
-LOG_FORMAT: str = "%(asctime)s [%(name)s] [%(levelname)s] %(message)s"
 
-# === Validation ===
 def validate_config() -> None:
-    """Validate critical configuration values."""
+    """Fail fast on values that would make training or inference meaningless."""
     if NUM_EPOCHS <= 0:
         raise ValueError("NUM_EPOCHS must be positive")
     if BATCH_SIZE <= 0:
@@ -95,5 +69,6 @@ def validate_config() -> None:
         raise ValueError("LOW_CONFIDENCE_THRESHOLD must be <= HIGH_CONFIDENCE_THRESHOLD")
     if MAX_SYMPTOM_LENGTH <= MIN_SYMPTOM_LENGTH:
         raise ValueError("MAX_SYMPTOM_LENGTH must be > MIN_SYMPTOM_LENGTH")
+
 
 validate_config()

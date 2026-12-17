@@ -1,0 +1,18 @@
+TF-IDF (1-2 grams) + logistic regression: test set (26 rows)
+
+                  precision    recall  f1-score   support
+
+      Cardiology       0.60      1.00      0.75         3
+     Dermatology       0.50      1.00      0.67         1
+             ENT       0.50      0.50      0.50         2
+   Endocrinology       1.00      0.33      0.50         3
+Gastroenterology       1.00      0.50      0.67         2
+General Medicine       0.00      0.00      0.00         3
+      Hematology       0.40      0.67      0.50         3
+       Neurology       0.50      0.33      0.40         3
+     Orthopedics       0.67      1.00      0.80         2
+     Pulmonology       1.00      0.75      0.86         4
+
+        accuracy                           0.58        26
+       macro avg       0.62      0.61      0.56        26
+    weighted avg       0.63      0.58      0.56        26
