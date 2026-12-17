@@ -8,7 +8,7 @@
       "type": "text",
       "x": 0,
       "y": -70,
-      "width": 924,
+      "width": 992,
       "height": 35,
       "angle": 0,
       "autoResize": true,
@@ -26,16 +26,16 @@
       "link": null,
       "locked": false,
       "opacity": 100,
-      "originalText": "A patient's path: from symptoms to a booked appointment",
+      "originalText": "End-to-end user flow: from symptoms to a booked appointment",
       "roughness": 1,
       "roundness": null,
       "seed": 1932779017,
       "strokeColor": "#212529",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "text": "A patient's path: from symptoms to a booked appointment",
+      "text": "End-to-end user flow: from symptoms to a booked appointment",
       "textAlign": "left",
-      "updated": 1797513002835,
+      "updated": 1797515332113,
       "version": 1,
       "versionNonce": 420483429,
       "verticalAlign": "top"
@@ -55,7 +55,7 @@
           "type": "text"
         },
         {
-          "id": "mxrktxlb374goxtih9h",
+          "id": "mxrm7uvhg3n0fat7y5l",
           "type": "arrow"
         }
       ],
@@ -76,7 +76,7 @@
       "strokeColor": "#f08c00",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797513002835,
+      "updated": 1797515332113,
       "version": 1,
       "versionNonce": 1671805349
     },
@@ -95,11 +95,11 @@
           "type": "text"
         },
         {
-          "id": "mxrktxlb374goxtih9h",
+          "id": "mxrm7uvhg3n0fat7y5l",
           "type": "arrow"
         },
         {
-          "id": "mxrktxlbgmq093cinjm",
+          "id": "mxrm7uvhx4fnhic375",
           "type": "arrow"
         }
       ],
@@ -120,7 +120,7 @@
       "strokeColor": "#e8590c",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797513002835,
+      "updated": 1797515332113,
       "version": 1,
       "versionNonce": 1674243794
     },
@@ -139,11 +139,11 @@
           "type": "text"
         },
         {
-          "id": "mxrktxlbgmq093cinjm",
+          "id": "mxrm7uvhx4fnhic375",
           "type": "arrow"
         },
         {
-          "id": "mxrktxlbx0nee39qhod",
+          "id": "mxrm7uvhrnzxy9uqqa",
           "type": "arrow"
         }
       ],
@@ -164,7 +164,7 @@
       "strokeColor": "#e8590c",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797513002835,
+      "updated": 1797515332113,
       "version": 1,
       "versionNonce": 1743162381
     },
@@ -183,11 +183,11 @@
           "type": "text"
         },
         {
-          "id": "mxrktxlbx0nee39qhod",
+          "id": "mxrm7uvhrnzxy9uqqa",
           "type": "arrow"
         },
         {
-          "id": "mxrktxlbc23lajw8dx6",
+          "id": "mxrm7uvhptmxsnzhvw",
           "type": "arrow"
         }
       ],
@@ -208,7 +208,7 @@
       "strokeColor": "#9c36b5",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797513002835,
+      "updated": 1797515332113,
       "version": 1,
       "versionNonce": 1480650378
     },
@@ -227,11 +227,11 @@
           "type": "text"
         },
         {
-          "id": "mxrktxlbc23lajw8dx6",
+          "id": "mxrm7uvhptmxsnzhvw",
           "type": "arrow"
         },
         {
-          "id": "mxrktxlbxf82ngqikv",
+          "id": "mxrm7uvh62sfohm5v8d",
           "type": "arrow"
         }
       ],
@@ -252,7 +252,7 @@
       "strokeColor": "#e8590c",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797513002835,
+      "updated": 1797515332113,
       "version": 1,
       "versionNonce": 1135154323
     },
@@ -271,11 +271,11 @@
           "type": "text"
         },
         {
-          "id": "mxrktxlbxf82ngqikv",
+          "id": "mxrm7uvh62sfohm5v8d",
           "type": "arrow"
         },
         {
-          "id": "mxrktxlb4zu4zt3mo48",
+          "id": "mxrm7uvhikzjaole63",
           "type": "arrow"
         }
       ],
@@ -296,7 +296,7 @@
       "strokeColor": "#1971c2",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797513002835,
+      "updated": 1797515332113,
       "version": 1,
       "versionNonce": 1293040526
     },
@@ -315,11 +315,11 @@
           "type": "text"
         },
         {
-          "id": "mxrktxlb4zu4zt3mo48",
+          "id": "mxrm7uvhikzjaole63",
           "type": "arrow"
         },
         {
-          "id": "mxrktxlbctwbvw86sae",
+          "id": "mxrm7uvhr8s84jrl9qi",
           "type": "arrow"
         }
       ],
@@ -340,7 +340,7 @@
       "strokeColor": "#1971c2",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797513002835,
+      "updated": 1797515332113,
       "version": 1,
       "versionNonce": 70405497
     },
@@ -359,7 +359,7 @@
           "type": "text"
         },
         {
-          "id": "mxrktxlbctwbvw86sae",
+          "id": "mxrm7uvhr8s84jrl9qi",
           "type": "arrow"
         }
       ],
@@ -380,12 +380,12 @@
       "strokeColor": "#1971c2",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797513002835,
+      "updated": 1797515332113,
       "version": 1,
       "versionNonce": 981903124
     },
     {
-      "id": "mxrktxlb374goxtih9h",
+      "id": "mxrm7uvhg3n0fat7y5l",
       "type": "arrow",
       "x": 248,
       "y": 50,
@@ -421,7 +421,7 @@
       ],
       "roughness": 1,
       "roundness": null,
-      "seed": 1584899007,
+      "seed": 1530137183,
       "startArrowhead": null,
       "startBinding": {
         "elementId": "s1",
@@ -432,12 +432,12 @@
       "strokeColor": "#343a40",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797513002835,
+      "updated": 1797515332113,
       "version": 1,
-      "versionNonce": 919438949
+      "versionNonce": 171244419
     },
     {
-      "id": "mxrktxlbgmq093cinjm",
+      "id": "mxrm7uvhx4fnhic375",
       "type": "arrow",
       "x": 548,
       "y": 50,
@@ -473,7 +473,7 @@
       ],
       "roughness": 1,
       "roundness": null,
-      "seed": 1276896877,
+      "seed": 874245050,
       "startArrowhead": null,
       "startBinding": {
         "elementId": "s2",
@@ -484,12 +484,12 @@
       "strokeColor": "#343a40",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797513002835,
+      "updated": 1797515332113,
       "version": 1,
-      "versionNonce": 2094390335
+      "versionNonce": 824729988
     },
     {
-      "id": "mxrktxlbx0nee39qhod",
+      "id": "mxrm7uvhrnzxy9uqqa",
       "type": "arrow",
       "x": 848,
       "y": 50,
@@ -525,7 +525,7 @@
       ],
       "roughness": 1,
       "roundness": null,
-      "seed": 683974265,
+      "seed": 480930661,
       "startArrowhead": null,
       "startBinding": {
         "elementId": "s3",
@@ -536,12 +536,12 @@
       "strokeColor": "#343a40",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797513002835,
+      "updated": 1797515332113,
       "version": 1,
-      "versionNonce": 1983116503
+      "versionNonce": 1975888727
     },
     {
-      "id": "mxrktxlbc23lajw8dx6",
+      "id": "mxrm7uvhptmxsnzhvw",
       "type": "arrow",
       "x": 1020,
       "y": 108,
@@ -577,7 +577,7 @@
       ],
       "roughness": 1,
       "roundness": null,
-      "seed": 901097131,
+      "seed": 1333782288,
       "startArrowhead": null,
       "startBinding": {
         "elementId": "s4",
@@ -588,12 +588,12 @@
       "strokeColor": "#343a40",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797513002835,
+      "updated": 1797515332113,
       "version": 1,
-      "versionNonce": 1620284799
+      "versionNonce": 1488294136
     },
     {
-      "id": "mxrktxlbxf82ngqikv",
+      "id": "mxrm7uvh62sfohm5v8d",
       "type": "arrow",
       "x": 892,
       "y": 270,
@@ -629,7 +629,7 @@
       ],
       "roughness": 1,
       "roundness": null,
-      "seed": 144667787,
+      "seed": 829453735,
       "startArrowhead": null,
       "startBinding": {
         "elementId": "s5",
@@ -640,12 +640,12 @@
       "strokeColor": "#343a40",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797513002835,
+      "updated": 1797515332113,
       "version": 1,
-      "versionNonce": 1366162661
+      "versionNonce": 1210261131
     },
     {
-      "id": "mxrktxlb4zu4zt3mo48",
+      "id": "mxrm7uvhikzjaole63",
       "type": "arrow",
       "x": 592,
       "y": 270,
@@ -681,7 +681,7 @@
       ],
       "roughness": 1,
       "roundness": null,
-      "seed": 1089860353,
+      "seed": 1219686147,
       "startArrowhead": null,
       "startBinding": {
         "elementId": "s6",
@@ -692,12 +692,12 @@
       "strokeColor": "#343a40",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797513002835,
+      "updated": 1797515332113,
       "version": 1,
-      "versionNonce": 1596338655
+      "versionNonce": 274449017
     },
     {
-      "id": "mxrktxlbctwbvw86sae",
+      "id": "mxrm7uvhr8s84jrl9qi",
       "type": "arrow",
       "x": 292,
       "y": 270,
@@ -733,7 +733,7 @@
       ],
       "roughness": 1,
       "roundness": null,
-      "seed": 1848660845,
+      "seed": 752891587,
       "startArrowhead": null,
       "startBinding": {
         "elementId": "s7",
@@ -744,9 +744,9 @@
       "strokeColor": "#343a40",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797513002835,
+      "updated": 1797515332113,
       "version": 1,
-      "versionNonce": 940039865
+      "versionNonce": 443889719
     },
     {
       "id": "l1",
@@ -780,7 +780,7 @@
       "strokeWidth": 2,
       "text": "orange: Botpress  ·  purple: classifier  ·  blue: booking app",
       "textAlign": "left",
-      "updated": 1797513002835,
+      "updated": 1797515332113,
       "version": 1,
       "versionNonce": 630492566,
       "verticalAlign": "top"
@@ -817,7 +817,7 @@
       "strokeWidth": 1,
       "text": "Opens the chat\non the patient site",
       "textAlign": "center",
-      "updated": 1797513002835,
+      "updated": 1797515332113,
       "version": 1,
       "versionNonce": 385869472,
       "verticalAlign": "middle"
@@ -854,7 +854,7 @@
       "strokeWidth": 1,
       "text": "Emergency check,\nthen 3 questions",
       "textAlign": "center",
-      "updated": 1797513002835,
+      "updated": 1797515332113,
       "version": 1,
       "versionNonce": 595757225,
       "verticalAlign": "middle"
@@ -891,7 +891,7 @@
       "strokeWidth": 1,
       "text": "Bot sends symptoms\nto POST /classify",
       "textAlign": "center",
-      "updated": 1797513002835,
+      "updated": 1797515332113,
       "version": 1,
       "versionNonce": 273601010,
       "verticalAlign": "middle"
@@ -928,7 +928,7 @@
       "strokeWidth": 1,
       "text": "Model answers:\nCardiology, 84 %",
       "textAlign": "center",
-      "updated": 1797513002835,
+      "updated": 1797515332113,
       "version": 1,
       "versionNonce": 1768492577,
       "verticalAlign": "middle"
@@ -965,7 +965,7 @@
       "strokeWidth": 1,
       "text": "Reply with a link to\n/dashboard/book?\ndepartment=Cardiology",
       "textAlign": "center",
-      "updated": 1797513002835,
+      "updated": 1797515332113,
       "version": 1,
       "versionNonce": 437561628,
       "verticalAlign": "middle"
@@ -1002,7 +1002,7 @@
       "strokeWidth": 1,
       "text": "Sign in if needed,\nback to the same page",
       "textAlign": "center",
-      "updated": 1797513002835,
+      "updated": 1797515332113,
       "version": 1,
       "versionNonce": 1357354419,
       "verticalAlign": "middle"
@@ -1039,7 +1039,7 @@
       "strokeWidth": 1,
       "text": "Pick a doctor\nand a free slot",
       "textAlign": "center",
-      "updated": 1797513002835,
+      "updated": 1797515332113,
       "version": 1,
       "versionNonce": 1270382590,
       "verticalAlign": "middle"
@@ -1076,7 +1076,7 @@
       "strokeWidth": 1,
       "text": "API saves the booking\n(price = doctor's fee)",
       "textAlign": "center",
-      "updated": 1797513002835,
+      "updated": 1797515332113,
       "version": 1,
       "versionNonce": 195533743,
       "verticalAlign": "middle"

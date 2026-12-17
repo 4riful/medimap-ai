@@ -1,4 +1,4 @@
-# The chat assistant (Botpress)
+# Botpress chat assistant
 
 [Back to the overview](../README.md)
 
@@ -9,9 +9,9 @@ there. Botpress hosts the bot, so its workflow lives in the Botpress account; th
 People don't type tidy symptom lists, so the bot asks for the main complaint and the other symptoms separately,
 after an emergency check.
 
-![The Botpress conversation](diagrams/botpress-flow.png)
+![Botpress conversation flow](diagrams/botpress-flow.png)
 
-## Conversation
+## Conversation flow
 
 | Node | What it does |
 |---|---|
@@ -31,7 +31,7 @@ The three questions:
 
 The department always comes from the API response. No LLM picks or rewords it.
 
-## The Execute Code card
+## Classifier integration (Execute Code card)
 
 ```js
 const clean = s => (s || '').toString().trim()
@@ -91,7 +91,7 @@ Why the duration is left out: in testing, "itchy red patches on my arms" gave De
 "itchy red patches on my arms, for a week" dropped it to 60 % and the bot answered "not sure". The question is still
 asked because it makes the conversation feel natural.
 
-## Settings
+## Configuration
 
 | Configuration variable | Value |
 |---|---|
@@ -104,13 +104,13 @@ Workflow variables: `mainComplaint`, `otherSymptoms`, `duration`, `symptomText`,
 "describe something else" loop several times. The bot is published on the Webchat channel, and the patient site
 embeds it with `@botpress/webchat` using `VITE_BOTPRESS_CLIENT_ID`.
 
-## How Botpress reaches the classifier on a local machine
+## Tunnel setup: connecting Botpress Cloud to the local classifier
 
 Botpress runs in the cloud and the classifier runs on a local machine. A free Cloudflare quick tunnel
 (`symptom_classifier/tunnel.sh`) gives the classifier a public HTTPS address without opening any ports. The API key
 keeps out anyone else who finds the address.
 
-![How Botpress reaches the classifier through the tunnel](diagrams/tunnel.png)
+![Tunnel architecture](diagrams/tunnel.png)
 
 This is a demo with no budget, so it uses the free quick tunnel and no paid hosting or domain. The cost is that the
 address changes every time the tunnel starts, for example after a reboot. After each restart:

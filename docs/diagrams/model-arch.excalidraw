@@ -8,7 +8,7 @@
       "type": "text",
       "x": 0,
       "y": -70,
-      "width": 706,
+      "width": 303,
       "height": 35,
       "angle": 0,
       "autoResize": true,
@@ -26,16 +26,16 @@
       "link": null,
       "locked": false,
       "opacity": 100,
-      "originalText": "How the model turns text into a department",
+      "originalText": "Model architecture",
       "roughness": 1,
       "roundness": null,
       "seed": 1932779017,
       "strokeColor": "#212529",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "text": "How the model turns text into a department",
+      "text": "Model architecture",
       "textAlign": "left",
-      "updated": 1797512910874,
+      "updated": 1797515335982,
       "version": 1,
       "versionNonce": 420483429,
       "verticalAlign": "top"
@@ -55,7 +55,7 @@
           "type": "text"
         },
         {
-          "id": "mxrkrymukhzmg6mnrgd",
+          "id": "mxrm7xuziwrgisysuzs",
           "type": "arrow"
         }
       ],
@@ -76,7 +76,7 @@
       "strokeColor": "#f08c00",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512910874,
+      "updated": 1797515335982,
       "version": 1,
       "versionNonce": 1482269316
     },
@@ -95,11 +95,11 @@
           "type": "text"
         },
         {
-          "id": "mxrkrymukhzmg6mnrgd",
+          "id": "mxrm7xuziwrgisysuzs",
           "type": "arrow"
         },
         {
-          "id": "mxrkrymuulopi1zd24r",
+          "id": "mxrm7xuznmobby8n409",
           "type": "arrow"
         }
       ],
@@ -120,7 +120,7 @@
       "strokeColor": "#495057",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512910874,
+      "updated": 1797515335982,
       "version": 1,
       "versionNonce": 1604725211
     },
@@ -139,11 +139,11 @@
           "type": "text"
         },
         {
-          "id": "mxrkrymuulopi1zd24r",
+          "id": "mxrm7xuznmobby8n409",
           "type": "arrow"
         },
         {
-          "id": "mxrkrymvldaj2kktev",
+          "id": "mxrm7xuzcr1gomj6w87",
           "type": "arrow"
         }
       ],
@@ -164,7 +164,7 @@
       "strokeColor": "#9c36b5",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512910874,
+      "updated": 1797515335982,
       "version": 1,
       "versionNonce": 1443795763
     },
@@ -183,11 +183,11 @@
           "type": "text"
         },
         {
-          "id": "mxrkrymvldaj2kktev",
+          "id": "mxrm7xuzcr1gomj6w87",
           "type": "arrow"
         },
         {
-          "id": "mxrkrymvltov16ptevq",
+          "id": "mxrm7xuzqvv4tdn2l3l",
           "type": "arrow"
         }
       ],
@@ -208,7 +208,7 @@
       "strokeColor": "#9c36b5",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512910874,
+      "updated": 1797515335982,
       "version": 1,
       "versionNonce": 1979863859
     },
@@ -227,11 +227,11 @@
           "type": "text"
         },
         {
-          "id": "mxrkrymvltov16ptevq",
+          "id": "mxrm7xuzqvv4tdn2l3l",
           "type": "arrow"
         },
         {
-          "id": "mxrkrymvg63rz7dmuk",
+          "id": "mxrm7xuz5145p2rferr",
           "type": "arrow"
         }
       ],
@@ -252,7 +252,7 @@
       "strokeColor": "#e8590c",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512910874,
+      "updated": 1797515335982,
       "version": 1,
       "versionNonce": 2011270317
     },
@@ -271,7 +271,7 @@
           "type": "text"
         },
         {
-          "id": "mxrkrymvg63rz7dmuk",
+          "id": "mxrm7xuz5145p2rferr",
           "type": "arrow"
         }
       ],
@@ -292,12 +292,12 @@
       "strokeColor": "#2f9e44",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512910874,
+      "updated": 1797515335982,
       "version": 1,
       "versionNonce": 891672583
     },
     {
-      "id": "mxrkrymukhzmg6mnrgd",
+      "id": "mxrm7xuziwrgisysuzs",
       "type": "arrow",
       "x": 238,
       "y": 40,
@@ -333,7 +333,7 @@
       ],
       "roughness": 1,
       "roundness": null,
-      "seed": 1049266371,
+      "seed": 385852410,
       "startArrowhead": null,
       "startBinding": {
         "elementId": "in",
@@ -344,12 +344,12 @@
       "strokeColor": "#343a40",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512910874,
+      "updated": 1797515335982,
       "version": 1,
-      "versionNonce": 1025268895
+      "versionNonce": 1197952196
     },
     {
-      "id": "mxrkrymuulopi1zd24r",
+      "id": "mxrm7xuznmobby8n409",
       "type": "arrow",
       "x": 508,
       "y": 40,
@@ -385,7 +385,7 @@
       ],
       "roughness": 1,
       "roundness": null,
-      "seed": 729274456,
+      "seed": 1603471345,
       "startArrowhead": null,
       "startBinding": {
         "elementId": "tok",
@@ -396,12 +396,12 @@
       "strokeColor": "#343a40",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512910874,
+      "updated": 1797515335982,
       "version": 1,
-      "versionNonce": 1727638112
+      "versionNonce": 215320909
     },
     {
-      "id": "mxrkrymvldaj2kktev",
+      "id": "mxrm7xuzcr1gomj6w87",
       "type": "arrow",
       "x": 818,
       "y": 40,
@@ -437,7 +437,7 @@
       ],
       "roughness": 1,
       "roundness": null,
-      "seed": 706685713,
+      "seed": 1327968704,
       "startArrowhead": null,
       "startBinding": {
         "elementId": "enc",
@@ -448,12 +448,12 @@
       "strokeColor": "#343a40",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512910874,
+      "updated": 1797515335982,
       "version": 1,
-      "versionNonce": 1940984815
+      "versionNonce": 620435418
     },
     {
-      "id": "mxrkrymvltov16ptevq",
+      "id": "mxrm7xuzqvv4tdn2l3l",
       "type": "arrow",
       "x": 1038,
       "y": 40,
@@ -489,7 +489,7 @@
       ],
       "roughness": 1,
       "roundness": null,
-      "seed": 248646487,
+      "seed": 1296450249,
       "startArrowhead": null,
       "startBinding": {
         "elementId": "cls",
@@ -500,12 +500,12 @@
       "strokeColor": "#343a40",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512910874,
+      "updated": 1797515335982,
       "version": 1,
-      "versionNonce": 2003889213
+      "versionNonce": 2000407851
     },
     {
-      "id": "mxrkrymvg63rz7dmuk",
+      "id": "mxrm7xuz5145p2rferr",
       "type": "arrow",
       "x": 1298,
       "y": 40,
@@ -541,7 +541,7 @@
       ],
       "roughness": 1,
       "roundness": null,
-      "seed": 55520901,
+      "seed": 101670029,
       "startArrowhead": null,
       "startBinding": {
         "elementId": "head",
@@ -552,9 +552,9 @@
       "strokeColor": "#343a40",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512910874,
+      "updated": 1797515335982,
       "version": 1,
-      "versionNonce": 1770095249
+      "versionNonce": 1907268953
     },
     {
       "id": "n1",
@@ -588,7 +588,7 @@
       "strokeWidth": 2,
       "text": "pre-trained on biomedical papers + MIMIC-III notes, fine-tuned here",
       "textAlign": "left",
-      "updated": 1797512910874,
+      "updated": 1797515335982,
       "version": 1,
       "versionNonce": 478328548,
       "verticalAlign": "top"
@@ -625,7 +625,7 @@
       "strokeWidth": 2,
       "text": "new, trained from scratch",
       "textAlign": "left",
-      "updated": 1797512910875,
+      "updated": 1797515335982,
       "version": 1,
       "versionNonce": 1429790967,
       "verticalAlign": "top"
@@ -662,7 +662,7 @@
       "strokeWidth": 1,
       "text": "\"chest pain,\nbreathlessness, sweating\"",
       "textAlign": "center",
-      "updated": 1797512910874,
+      "updated": 1797515335982,
       "version": 1,
       "versionNonce": 495185823,
       "verticalAlign": "middle"
@@ -699,7 +699,7 @@
       "strokeWidth": 1,
       "text": "WordPiece tokenizer\n≤ 128 tokens",
       "textAlign": "center",
-      "updated": 1797512910874,
+      "updated": 1797515335982,
       "version": 1,
       "versionNonce": 697978036,
       "verticalAlign": "middle"
@@ -736,7 +736,7 @@
       "strokeWidth": 1,
       "text": "Bio_ClinicalBERT encoder\n12 layers · 768 dims\n~108 M parameters",
       "textAlign": "center",
-      "updated": 1797512910874,
+      "updated": 1797515335982,
       "version": 1,
       "versionNonce": 1994036874,
       "verticalAlign": "middle"
@@ -773,7 +773,7 @@
       "strokeWidth": 1,
       "text": "[CLS] vector\n768 numbers",
       "textAlign": "center",
-      "updated": 1797512910874,
+      "updated": 1797515335982,
       "version": 1,
       "versionNonce": 2033211018,
       "verticalAlign": "middle"
@@ -810,7 +810,7 @@
       "strokeWidth": 1,
       "text": "Classification head\nlinear 768 → 10",
       "textAlign": "center",
-      "updated": 1797512910874,
+      "updated": 1797515335982,
       "version": 1,
       "versionNonce": 1784475154,
       "verticalAlign": "middle"
@@ -847,7 +847,7 @@
       "strokeWidth": 1,
       "text": "softmax\nCardiology 0.84\nPulmonology 0.05\n…",
       "textAlign": "center",
-      "updated": 1797512910874,
+      "updated": 1797515335982,
       "version": 1,
       "versionNonce": 1667258190,
       "verticalAlign": "middle"

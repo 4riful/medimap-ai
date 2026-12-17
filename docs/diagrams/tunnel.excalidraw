@@ -8,7 +8,7 @@
       "type": "text",
       "x": 0,
       "y": -70,
-      "width": 908,
+      "width": 992,
       "height": 35,
       "angle": 0,
       "autoResize": true,
@@ -26,16 +26,16 @@
       "link": null,
       "locked": false,
       "opacity": 100,
-      "originalText": "How Botpress reaches the classifier on a local machine",
+      "originalText": "Tunnel architecture: Botpress Cloud to the local classifier",
       "roughness": 1,
       "roundness": null,
       "seed": 1932779017,
       "strokeColor": "#212529",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "text": "How Botpress reaches the classifier on a local machine",
+      "text": "Tunnel architecture: Botpress Cloud to the local classifier",
       "textAlign": "left",
-      "updated": 1797514476173,
+      "updated": 1797515341992,
       "version": 1,
       "versionNonce": 420483429,
       "verticalAlign": "top"
@@ -66,7 +66,7 @@
       "strokeColor": "#e8590c",
       "strokeStyle": "dashed",
       "strokeWidth": 2,
-      "updated": 1797514476173,
+      "updated": 1797515341993,
       "version": 1,
       "versionNonce": 1449045655
     },
@@ -102,7 +102,7 @@
       "strokeWidth": 2,
       "text": "Botpress Cloud",
       "textAlign": "left",
-      "updated": 1797514476173,
+      "updated": 1797515341993,
       "version": 1,
       "versionNonce": 759383454,
       "verticalAlign": "top"
@@ -122,7 +122,7 @@
           "type": "text"
         },
         {
-          "id": "mxrlpifekbs820xn5q",
+          "id": "mxrm82hx6feiy0f4ev5",
           "type": "arrow"
         }
       ],
@@ -143,7 +143,7 @@
       "strokeColor": "#e8590c",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797514476173,
+      "updated": 1797515341993,
       "version": 1,
       "versionNonce": 1738374372
     },
@@ -173,7 +173,7 @@
       "strokeColor": "#0c8599",
       "strokeStyle": "dashed",
       "strokeWidth": 2,
-      "updated": 1797514476173,
+      "updated": 1797515341993,
       "version": 1,
       "versionNonce": 474954510
     },
@@ -209,7 +209,7 @@
       "strokeWidth": 2,
       "text": "Cloudflare",
       "textAlign": "left",
-      "updated": 1797514476173,
+      "updated": 1797515341993,
       "version": 1,
       "versionNonce": 323000629,
       "verticalAlign": "top"
@@ -229,11 +229,11 @@
           "type": "text"
         },
         {
-          "id": "mxrlpifekbs820xn5q",
+          "id": "mxrm82hx6feiy0f4ev5",
           "type": "arrow"
         },
         {
-          "id": "mxrlpifexvijk8bla9m",
+          "id": "mxrm82hxzlykgkjfi7f",
           "type": "arrow"
         }
       ],
@@ -254,7 +254,7 @@
       "strokeColor": "#0c8599",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797514476173,
+      "updated": 1797515341993,
       "version": 1,
       "versionNonce": 4665326
     },
@@ -284,7 +284,7 @@
       "strokeColor": "#495057",
       "strokeStyle": "dashed",
       "strokeWidth": 2,
-      "updated": 1797514476173,
+      "updated": 1797515341993,
       "version": 1,
       "versionNonce": 1301848790
     },
@@ -320,7 +320,7 @@
       "strokeWidth": 2,
       "text": "Local machine",
       "textAlign": "left",
-      "updated": 1797514476173,
+      "updated": 1797515341993,
       "version": 1,
       "versionNonce": 182474987,
       "verticalAlign": "top"
@@ -340,11 +340,11 @@
           "type": "text"
         },
         {
-          "id": "mxrlpifexvijk8bla9m",
+          "id": "mxrm82hxzlykgkjfi7f",
           "type": "arrow"
         },
         {
-          "id": "mxrlpife42dwh2fadeb",
+          "id": "mxrm82hx7xpx86fp2of",
           "type": "arrow"
         }
       ],
@@ -365,7 +365,7 @@
       "strokeColor": "#0c8599",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797514476173,
+      "updated": 1797515341993,
       "version": 1,
       "versionNonce": 300808842
     },
@@ -384,7 +384,7 @@
           "type": "text"
         },
         {
-          "id": "mxrlpife42dwh2fadeb",
+          "id": "mxrm82hx7xpx86fp2of",
           "type": "arrow"
         }
       ],
@@ -405,12 +405,12 @@
       "strokeColor": "#9c36b5",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797514476173,
+      "updated": 1797515341993,
       "version": 1,
       "versionNonce": 946607695
     },
     {
-      "id": "mxrlpifekbs820xn5q",
+      "id": "mxrm82hx6feiy0f4ev5",
       "type": "arrow",
       "x": 308,
       "y": 105,
@@ -418,7 +418,7 @@
       "backgroundColor": "transparent",
       "boundElements": [
         {
-          "id": "mxrlpifekbs820xn5q-label",
+          "id": "mxrm82hx6feiy0f4ev5-label",
           "type": "text"
         }
       ],
@@ -452,7 +452,7 @@
       ],
       "roughness": 1,
       "roundness": null,
-      "seed": 1503120988,
+      "seed": 313935454,
       "startArrowhead": null,
       "startBinding": {
         "elementId": "bot",
@@ -463,12 +463,12 @@
       "strokeColor": "#343a40",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797514476173,
+      "updated": 1797515341993,
       "version": 1,
-      "versionNonce": 1222936920
+      "versionNonce": 870019416
     },
     {
-      "id": "mxrlpifexvijk8bla9m",
+      "id": "mxrm82hxzlykgkjfi7f",
       "type": "arrow",
       "x": 972,
       "y": 105.00000000000001,
@@ -476,7 +476,7 @@
       "backgroundColor": "transparent",
       "boundElements": [
         {
-          "id": "mxrlpifexvijk8bla9m-label",
+          "id": "mxrm82hxzlykgkjfi7f-label",
           "type": "text"
         }
       ],
@@ -510,7 +510,7 @@
       ],
       "roughness": 1,
       "roundness": null,
-      "seed": 150859679,
+      "seed": 1368936069,
       "startArrowhead": null,
       "startBinding": {
         "elementId": "cfd",
@@ -521,12 +521,12 @@
       "strokeColor": "#343a40",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797514476173,
+      "updated": 1797515341993,
       "version": 1,
-      "versionNonce": 2068006825
+      "versionNonce": 292624633
     },
     {
-      "id": "mxrlpife42dwh2fadeb",
+      "id": "mxrm82hx7xpx86fp2of",
       "type": "arrow",
       "x": 1198,
       "y": 105,
@@ -562,7 +562,7 @@
       ],
       "roughness": 1,
       "roundness": null,
-      "seed": 838259513,
+      "seed": 1537040955,
       "startArrowhead": null,
       "startBinding": {
         "elementId": "cfd",
@@ -573,9 +573,9 @@
       "strokeColor": "#343a40",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797514476173,
+      "updated": 1797515341993,
       "version": 1,
-      "versionNonce": 1318115485
+      "versionNonce": 941668239
     },
     {
       "id": "n",
@@ -609,7 +609,7 @@
       "strokeWidth": 2,
       "text": "No open ports. The address changes every time the tunnel starts,\nso CLASSIFIER_URL in Botpress is updated after each restart.",
       "textAlign": "left",
-      "updated": 1797514476173,
+      "updated": 1797515341993,
       "version": 1,
       "versionNonce": 1507464335,
       "verticalAlign": "top"
@@ -646,7 +646,7 @@
       "strokeWidth": 1,
       "text": "Execute Code card\nCLASSIFIER_URL\nCLASSIFIER_API_KEY",
       "textAlign": "center",
-      "updated": 1797514476173,
+      "updated": 1797515341993,
       "version": 1,
       "versionNonce": 371132927,
       "verticalAlign": "middle"
@@ -683,7 +683,7 @@
       "strokeWidth": 1,
       "text": "https://<random>\n.trycloudflare.com",
       "textAlign": "center",
-      "updated": 1797514476173,
+      "updated": 1797515341993,
       "version": 1,
       "versionNonce": 1217894035,
       "verticalAlign": "middle"
@@ -720,7 +720,7 @@
       "strokeWidth": 1,
       "text": "cloudflared\n(tunnel.sh)",
       "textAlign": "center",
-      "updated": 1797514476173,
+      "updated": 1797515341993,
       "version": 1,
       "versionNonce": 1863053775,
       "verticalAlign": "middle"
@@ -757,13 +757,13 @@
       "strokeWidth": 1,
       "text": "FastAPI\nlocalhost:8000\nchecks X-API-Key",
       "textAlign": "center",
-      "updated": 1797514476173,
+      "updated": 1797515341993,
       "version": 1,
       "versionNonce": 1387660390,
       "verticalAlign": "middle"
     },
     {
-      "id": "mxrlpifekbs820xn5q-label",
+      "id": "mxrm82hx6feiy0f4ev5-label",
       "type": "text",
       "x": 367.5,
       "y": 93,
@@ -773,7 +773,7 @@
       "autoResize": true,
       "backgroundColor": "transparent",
       "boundElements": null,
-      "containerId": "mxrlpifekbs820xn5q",
+      "containerId": "mxrm82hx6feiy0f4ev5",
       "fillStyle": "solid",
       "fontFamily": 1,
       "fontSize": 14,
@@ -788,19 +788,19 @@
       "originalText": "HTTPS",
       "roughness": 1,
       "roundness": null,
-      "seed": 666683911,
+      "seed": 1948746249,
       "strokeColor": "#1e1e1e",
       "strokeStyle": "solid",
       "strokeWidth": 1,
       "text": "HTTPS",
       "textAlign": "center",
-      "updated": 1797514476173,
+      "updated": 1797515341993,
       "version": 1,
-      "versionNonce": 999885677,
+      "versionNonce": 127447917,
       "verticalAlign": "middle"
     },
     {
-      "id": "mxrlpifexvijk8bla9m-label",
+      "id": "mxrm82hxzlykgkjfi7f-label",
       "type": "text",
       "x": 842.5,
       "y": 93,
@@ -810,7 +810,7 @@
       "autoResize": true,
       "backgroundColor": "transparent",
       "boundElements": null,
-      "containerId": "mxrlpifexvijk8bla9m",
+      "containerId": "mxrm82hxzlykgkjfi7f",
       "fillStyle": "solid",
       "fontFamily": 1,
       "fontSize": 14,
@@ -825,15 +825,15 @@
       "originalText": "outbound",
       "roughness": 1,
       "roundness": null,
-      "seed": 1505237948,
+      "seed": 796886246,
       "strokeColor": "#1e1e1e",
       "strokeStyle": "solid",
       "strokeWidth": 1,
       "text": "outbound",
       "textAlign": "center",
-      "updated": 1797514476173,
+      "updated": 1797515341993,
       "version": 1,
-      "versionNonce": 1711796614,
+      "versionNonce": 1436872574,
       "verticalAlign": "middle"
     }
   ],

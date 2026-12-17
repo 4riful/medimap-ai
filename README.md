@@ -8,7 +8,7 @@
 A patient describes how they feel to a chat assistant. A fine-tuned Bio_ClinicalBERT model suggests which hospital
 department should see them, and the patient books a doctor in that department on the same website.
 
-The project has three parts that run as separate services:
+The system has three components that run as separate services:
 
 - `symptom_classifier/`: the ML model, its training pipeline and a FastAPI inference service
 - a Botpress chat assistant that collects the symptoms and calls the classifier
@@ -20,9 +20,9 @@ The project has three parts that run as separate services:
 > This is a learning project. The dataset is 171 short symptom lists (119 used for training), and the model has
 > not been clinically validated. Its answer is a suggestion for a demo, not medical advice.
 
-## How the parts connect
+## System architecture
 
-![How the parts connect](docs/diagrams/system-map.png)
+![System architecture](docs/diagrams/system-map.png)
 
 | Component | Folder | Stack | Port |
 |---|---|---|---|
@@ -36,15 +36,15 @@ The project has three parts that run as separate services:
 The booking app never calls the classifier. Botpress calls it through the tunnel, and the patient reaches the
 booking app through the link in the bot's reply.
 
-## A patient's path through the system
+## End-to-end user flow
 
-![A patient's path from symptoms to a booked appointment](docs/diagrams/journey.png)
+![End-to-end user flow](docs/diagrams/journey.png)
 
 In the first version (2024) the bot ended with "visit our Cardiology department" and the patient had to register
 and search for a doctor on their own. Now the reply links to the booking page with the department already chosen,
 and a patient who isn't signed in comes back to that page after signing in.
 
-## Results in short
+## Model performance summary
 
 | | |
 |---|---|
@@ -54,19 +54,19 @@ and a patient who isn't signed in comes back to that page after signing in.
 | Test accuracy | 69 % (TF-IDF baseline: 58 %). The right department is in the top 3 for 92 % |
 | How it answers | One department when confidence is at least 0.7, otherwise a short list to choose from |
 
-The test set has 26 rows, so read these numbers as rough. The method and all figures are in
+The test set has 26 rows, so read these numbers as rough. The full methodology and all figures are in
 [docs/ml.md](docs/ml.md).
 
 ## Documentation
 
 | Page | What it covers |
 |---|---|
-| [docs/ml.md](docs/ml.md) | The classifier: pipeline, data, model choice, training, evaluation, verdict, inference rule, API |
-| [docs/botpress.md](docs/botpress.md) | The chat assistant: conversation, the code that calls the classifier, settings, the tunnel and what to do when its address changes |
-| [docs/booking.md](docs/booking.md) | The booking app: roles, how the API is built, data model, booking rules, sign-in |
+| [docs/ml.md](docs/ml.md) | Classifier methodology: ML pipeline, dataset and preprocessing, model selection, training, evaluation, inference logic, API |
+| [docs/botpress.md](docs/botpress.md) | Chat assistant: conversation flow, classifier integration, configuration, tunnel setup |
+| [docs/booking.md](docs/booking.md) | Booking application: user roles, API architecture, data model, booking logic, authentication |
 | [experiments/model-comparison-2025/](experiments/model-comparison-2025/) | The experiment that picked the model |
 
-## Running it locally
+## Local setup
 
 Requirements: Python 3.10+, Node.js 20, MongoDB (local or Atlas), a Cloudinary account for image uploads, and
 `cloudflared` if you want the chat assistant to work.
@@ -103,7 +103,7 @@ The classifier has 27 tests that run without the trained model (`python -m pytes
 GitHub Actions runs them on every pull request and on pushes to main, with ESLint and a production build for both sites and a syntax check of the
 API.
 
-## Repository layout
+## Repository structure
 
 ```
 ├── symptom_classifier/

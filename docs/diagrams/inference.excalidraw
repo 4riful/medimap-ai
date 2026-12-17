@@ -8,7 +8,7 @@
       "type": "text",
       "x": 0,
       "y": -70,
-      "width": 840,
+      "width": 723,
       "height": 35,
       "angle": 0,
       "autoResize": true,
@@ -26,16 +26,16 @@
       "link": null,
       "locked": false,
       "opacity": 100,
-      "originalText": "From probabilities to an answer (src/inference.py)",
+      "originalText": "Inference decision logic (src/inference.py)",
       "roughness": 1,
       "roundness": null,
       "seed": 1932779017,
       "strokeColor": "#212529",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "text": "From probabilities to an answer (src/inference.py)",
+      "text": "Inference decision logic (src/inference.py)",
       "textAlign": "left",
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
       "versionNonce": 420483429,
       "verticalAlign": "top"
@@ -55,7 +55,7 @@
           "type": "text"
         },
         {
-          "id": "mxrkt20ltlok85v0gwn",
+          "id": "mxrm7zhs9xajm0auc3t",
           "type": "arrow"
         }
       ],
@@ -76,7 +76,7 @@
       "strokeColor": "#9c36b5",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
       "versionNonce": 1482269316
     },
@@ -95,15 +95,15 @@
           "type": "text"
         },
         {
-          "id": "mxrkt20ltlok85v0gwn",
+          "id": "mxrm7zhs9xajm0auc3t",
           "type": "arrow"
         },
         {
-          "id": "mxrkt20lkaicz5l3xn",
+          "id": "mxrm7zhsjddut872xe",
           "type": "arrow"
         },
         {
-          "id": "mxrkt20ldmc45ygvsh5",
+          "id": "mxrm7zhsy3qb224pv4e",
           "type": "arrow"
         }
       ],
@@ -124,7 +124,7 @@
       "strokeColor": "#f08c00",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
       "versionNonce": 1005542401
     },
@@ -143,7 +143,7 @@
           "type": "text"
         },
         {
-          "id": "mxrkt20lkaicz5l3xn",
+          "id": "mxrm7zhsjddut872xe",
           "type": "arrow"
         }
       ],
@@ -164,7 +164,7 @@
       "strokeColor": "#2f9e44",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
       "versionNonce": 510442361
     },
@@ -183,19 +183,19 @@
           "type": "text"
         },
         {
-          "id": "mxrkt20ldmc45ygvsh5",
+          "id": "mxrm7zhsy3qb224pv4e",
           "type": "arrow"
         },
         {
-          "id": "mxrkt20lzwm62cwzxij",
+          "id": "mxrm7zhsf0zckyt6q5a",
           "type": "arrow"
         },
         {
-          "id": "mxrkt20l7sowvfgdfj3",
+          "id": "mxrm7zhsswmxd8wbdtc",
           "type": "arrow"
         },
         {
-          "id": "mxrkt20l6kqxtnywjn7",
+          "id": "mxrm7zhscd1fpbi56u",
           "type": "arrow"
         }
       ],
@@ -216,7 +216,7 @@
       "strokeColor": "#f08c00",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
       "versionNonce": 527841938
     },
@@ -235,11 +235,11 @@
           "type": "text"
         },
         {
-          "id": "mxrkt20lzwm62cwzxij",
+          "id": "mxrm7zhsf0zckyt6q5a",
           "type": "arrow"
         },
         {
-          "id": "mxrkt20l6291d4tuc4e",
+          "id": "mxrm7zhsl2bt2vwi5ao",
           "type": "arrow"
         }
       ],
@@ -260,7 +260,7 @@
       "strokeColor": "#e8590c",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
       "versionNonce": 1846312869
     },
@@ -279,11 +279,11 @@
           "type": "text"
         },
         {
-          "id": "mxrkt20l7sowvfgdfj3",
+          "id": "mxrm7zhsswmxd8wbdtc",
           "type": "arrow"
         },
         {
-          "id": "mxrkt20lu5mafrzsz1d",
+          "id": "mxrm7zhshd4ddvc9o0s",
           "type": "arrow"
         }
       ],
@@ -304,7 +304,7 @@
       "strokeColor": "#e8590c",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
       "versionNonce": 877402523
     },
@@ -323,11 +323,11 @@
           "type": "text"
         },
         {
-          "id": "mxrkt20l6kqxtnywjn7",
+          "id": "mxrm7zhscd1fpbi56u",
           "type": "arrow"
         },
         {
-          "id": "mxrkt20l45v08h99vdp",
+          "id": "mxrm7zhs5gw2eq14w2m",
           "type": "arrow"
         }
       ],
@@ -348,7 +348,7 @@
       "strokeColor": "#e03131",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
       "versionNonce": 596953583
     },
@@ -367,15 +367,15 @@
           "type": "text"
         },
         {
-          "id": "mxrkt20l6291d4tuc4e",
+          "id": "mxrm7zhsl2bt2vwi5ao",
           "type": "arrow"
         },
         {
-          "id": "mxrkt20lu5mafrzsz1d",
+          "id": "mxrm7zhshd4ddvc9o0s",
           "type": "arrow"
         },
         {
-          "id": "mxrkt20l45v08h99vdp",
+          "id": "mxrm7zhs5gw2eq14w2m",
           "type": "arrow"
         }
       ],
@@ -396,12 +396,12 @@
       "strokeColor": "#495057",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
       "versionNonce": 891672583
     },
     {
-      "id": "mxrkt20ltlok85v0gwn",
+      "id": "mxrm7zhs9xajm0auc3t",
       "type": "arrow",
       "x": 480,
       "y": 78,
@@ -437,7 +437,7 @@
       ],
       "roughness": 1,
       "roundness": null,
-      "seed": 1377910482,
+      "seed": 1602275492,
       "startArrowhead": null,
       "startBinding": {
         "elementId": "in",
@@ -448,12 +448,12 @@
       "strokeColor": "#343a40",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
-      "versionNonce": 1196151260
+      "versionNonce": 1250470508
     },
     {
-      "id": "mxrkt20lkaicz5l3xn",
+      "id": "mxrm7zhsjddut872xe",
       "type": "arrow",
       "x": 613,
       "y": 185,
@@ -461,7 +461,7 @@
       "backgroundColor": "transparent",
       "boundElements": [
         {
-          "id": "mxrkt20lkaicz5l3xn-label",
+          "id": "mxrm7zhsjddut872xe-label",
           "type": "text"
         }
       ],
@@ -495,7 +495,7 @@
       ],
       "roughness": 1,
       "roundness": null,
-      "seed": 1553826117,
+      "seed": 1426284362,
       "startArrowhead": null,
       "startBinding": {
         "elementId": "q1",
@@ -506,12 +506,12 @@
       "strokeColor": "#343a40",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
-      "versionNonce": 1097957303
+      "versionNonce": 198675412
     },
     {
-      "id": "mxrkt20ldmc45ygvsh5",
+      "id": "mxrm7zhsy3qb224pv4e",
       "type": "arrow",
       "x": 480,
       "y": 248,
@@ -519,7 +519,7 @@
       "backgroundColor": "transparent",
       "boundElements": [
         {
-          "id": "mxrkt20ldmc45ygvsh5-label",
+          "id": "mxrm7zhsy3qb224pv4e-label",
           "type": "text"
         }
       ],
@@ -553,7 +553,7 @@
       ],
       "roughness": 1,
       "roundness": null,
-      "seed": 40357320,
+      "seed": 889081713,
       "startArrowhead": null,
       "startBinding": {
         "elementId": "q1",
@@ -564,12 +564,12 @@
       "strokeColor": "#343a40",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
-      "versionNonce": 1472104420
+      "versionNonce": 1116342165
     },
     {
-      "id": "mxrkt20lzwm62cwzxij",
+      "id": "mxrm7zhsf0zckyt6q5a",
       "type": "arrow",
       "x": 411.054838616169,
       "y": 396.1669907625537,
@@ -605,7 +605,7 @@
       ],
       "roughness": 1,
       "roundness": null,
-      "seed": 1673559974,
+      "seed": 211343251,
       "startArrowhead": null,
       "startBinding": {
         "elementId": "q2",
@@ -616,12 +616,12 @@
       "strokeColor": "#343a40",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
-      "versionNonce": 1158932272
+      "versionNonce": 1623666887
     },
     {
-      "id": "mxrkt20l6291d4tuc4e",
+      "id": "mxrm7zhsl2bt2vwi5ao",
       "type": "arrow",
       "x": 216.55710320706282,
       "y": 573.1269890331363,
@@ -657,7 +657,7 @@
       ],
       "roughness": 1,
       "roundness": null,
-      "seed": 144767284,
+      "seed": 1032582012,
       "startArrowhead": null,
       "startBinding": {
         "elementId": "weak",
@@ -668,12 +668,12 @@
       "strokeColor": "#343a40",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
-      "versionNonce": 845061054
+      "versionNonce": 313690360
     },
     {
-      "id": "mxrkt20l7sowvfgdfj3",
+      "id": "mxrm7zhsswmxd8wbdtc",
       "type": "arrow",
       "x": 458.60189476203095,
       "y": 419.31826714253674,
@@ -709,7 +709,7 @@
       ],
       "roughness": 1,
       "roundness": null,
-      "seed": 1303808269,
+      "seed": 1821236980,
       "startArrowhead": null,
       "startBinding": {
         "elementId": "q2",
@@ -720,12 +720,12 @@
       "strokeColor": "#343a40",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
-      "versionNonce": 1241012063
+      "versionNonce": 1579095502
     },
     {
-      "id": "mxrkt20lu5mafrzsz1d",
+      "id": "mxrm7zhshd4ddvc9o0s",
       "type": "arrow",
       "x": 434.86800695839247,
       "y": 577.3775550546283,
@@ -761,7 +761,7 @@
       ],
       "roughness": 1,
       "roundness": null,
-      "seed": 691029931,
+      "seed": 1428936691,
       "startArrowhead": null,
       "startBinding": {
         "elementId": "cand",
@@ -772,12 +772,12 @@
       "strokeColor": "#343a40",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
-      "versionNonce": 606404743
+      "versionNonce": 744814925
     },
     {
-      "id": "mxrkt20l6kqxtnywjn7",
+      "id": "mxrm7zhscd1fpbi56u",
       "type": "arrow",
       "x": 537.3117993524553,
       "y": 402.0841054633534,
@@ -813,7 +813,7 @@
       ],
       "roughness": 1,
       "roundness": null,
-      "seed": 1855376362,
+      "seed": 120043706,
       "startArrowhead": null,
       "startBinding": {
         "elementId": "q2",
@@ -824,12 +824,12 @@
       "strokeColor": "#343a40",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
-      "versionNonce": 44832246
+      "versionNonce": 660752146
     },
     {
-      "id": "mxrkt20l45v08h99vdp",
+      "id": "mxrm7zhs5gw2eq14w2m",
       "type": "arrow",
       "x": 662.3573728553263,
       "y": 574.1553223820566,
@@ -865,7 +865,7 @@
       ],
       "roughness": 1,
       "roundness": null,
-      "seed": 997703602,
+      "seed": 384732915,
       "startArrowhead": null,
       "startBinding": {
         "elementId": "kw",
@@ -876,12 +876,12 @@
       "strokeColor": "#343a40",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
-      "versionNonce": 845681674
+      "versionNonce": 837488205
     },
     {
-      "id": "mxrkt20lswkcmfayvnh",
+      "id": "mxrm7zhsywh2bwxvptd",
       "type": "arrow",
       "x": 1000,
       "y": 230,
@@ -916,15 +916,15 @@
       ],
       "roughness": 1,
       "roundness": null,
-      "seed": 465600342,
+      "seed": 1387401658,
       "startArrowhead": null,
       "startBinding": null,
       "strokeColor": "#343a40",
       "strokeStyle": "solid",
       "strokeWidth": 2,
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
-      "versionNonce": 1679730350
+      "versionNonce": 1468412804
     },
     {
       "id": "in-label",
@@ -958,7 +958,7 @@
       "strokeWidth": 1,
       "text": "Probability for each\nof the 10 departments",
       "textAlign": "center",
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
       "versionNonce": 495185823,
       "verticalAlign": "middle"
@@ -995,7 +995,7 @@
       "strokeWidth": 1,
       "text": "Top probability\n≥ 0.7?",
       "textAlign": "center",
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
       "versionNonce": 1418421208,
       "verticalAlign": "middle"
@@ -1032,7 +1032,7 @@
       "strokeWidth": 1,
       "text": "One department\nfallback: false",
       "textAlign": "center",
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
       "versionNonce": 883916288,
       "verticalAlign": "middle"
@@ -1069,7 +1069,7 @@
       "strokeWidth": 1,
       "text": "How many\n≥ 0.3?",
       "textAlign": "center",
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
       "versionNonce": 1008811321,
       "verticalAlign": "middle"
@@ -1106,7 +1106,7 @@
       "strokeWidth": 1,
       "text": "exactly one:\nweak guess",
       "textAlign": "center",
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
       "versionNonce": 469793952,
       "verticalAlign": "middle"
@@ -1143,7 +1143,7 @@
       "strokeWidth": 1,
       "text": "two or more:\ncandidate list",
       "textAlign": "center",
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
       "versionNonce": 541503236,
       "verticalAlign": "middle"
@@ -1180,7 +1180,7 @@
       "strokeWidth": 1,
       "text": "none: keyword rules\nsource: keywords",
       "textAlign": "center",
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
       "versionNonce": 969875208,
       "verticalAlign": "middle"
@@ -1217,13 +1217,13 @@
       "strokeWidth": 1,
       "text": "every response also has top_predictions (top 3)",
       "textAlign": "center",
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
       "versionNonce": 1667258190,
       "verticalAlign": "middle"
     },
     {
-      "id": "mxrkt20lkaicz5l3xn-label",
+      "id": "mxrm7zhsjddut872xe-label",
       "type": "text",
       "x": 672.5,
       "y": 173,
@@ -1233,7 +1233,7 @@
       "autoResize": true,
       "backgroundColor": "transparent",
       "boundElements": null,
-      "containerId": "mxrkt20lkaicz5l3xn",
+      "containerId": "mxrm7zhsjddut872xe",
       "fillStyle": "solid",
       "fontFamily": 1,
       "fontSize": 14,
@@ -1248,19 +1248,19 @@
       "originalText": "yes",
       "roughness": 1,
       "roundness": null,
-      "seed": 629255972,
+      "seed": 335509523,
       "strokeColor": "#1e1e1e",
       "strokeStyle": "solid",
       "strokeWidth": 1,
       "text": "yes",
       "textAlign": "center",
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
-      "versionNonce": 1527659456,
+      "versionNonce": 533351151,
       "verticalAlign": "middle"
     },
     {
-      "id": "mxrkt20ldmc45ygvsh5-label",
+      "id": "mxrm7zhsy3qb224pv4e-label",
       "type": "text",
       "x": 450,
       "y": 263,
@@ -1270,7 +1270,7 @@
       "autoResize": true,
       "backgroundColor": "transparent",
       "boundElements": null,
-      "containerId": "mxrkt20ldmc45ygvsh5",
+      "containerId": "mxrm7zhsy3qb224pv4e",
       "fillStyle": "solid",
       "fontFamily": 1,
       "fontSize": 14,
@@ -1285,15 +1285,15 @@
       "originalText": "no",
       "roughness": 1,
       "roundness": null,
-      "seed": 96425157,
+      "seed": 1322545936,
       "strokeColor": "#1e1e1e",
       "strokeStyle": "solid",
       "strokeWidth": 1,
       "text": "no",
       "textAlign": "center",
-      "updated": 1797512961912,
+      "updated": 1797515338099,
       "version": 1,
-      "versionNonce": 28406327,
+      "versionNonce": 1339010796,
       "verticalAlign": "middle"
     }
   ],

@@ -1,4 +1,4 @@
-# The symptom classifier: method and results
+# Symptom classifier: methodology and results
 
 [Back to the overview](../README.md)
 
@@ -16,7 +16,7 @@ The task is multi-class text classification: a short symptom description in, one
 (Cardiology, Dermatology, ENT, Endocrinology, Gastroenterology, General Medicine, Hematology, Neurology,
 Orthopedics, Pulmonology).
 
-## Pipeline
+## ML pipeline
 
 Each step is a script, run in this order. Every output is either a file the next step reads or a report.
 
@@ -25,12 +25,12 @@ Each step is a script, run in this order. Every output is either a file the next
 The model weights (about 400 MB) and the processed splits are not committed; the scripts recreate them. The
 results they produced are committed in [`symptom_classifier/reports/`](../symptom_classifier/reports/).
 
-## Data
+## Dataset and preprocessing
 
 The data comes from the [SymbiPredict dataset](https://doi.org/10.17632/dv5z3v2xyd.1) (Mendeley Data, CC BY 4.0).
 Getting it ready took two steps.
 
-### Step 1: from symptom flags to text
+### Step 1: data transformation (symptom flags to text)
 
 SymbiPredict is a table of yes/no answers, one column per symptom, with a disease at the end:
 
@@ -45,7 +45,7 @@ it. The result is `data/raw/symptoms.csv`:
 |---|---|
 | itching, skin rash, nodal skin eruptions | Dermatology |
 
-### Step 2: cleaning and splitting
+### Step 2: cleaning, de-duplication and splitting
 
 `src/data_preprocessing.py` then prepares that file for training:
 
@@ -63,7 +63,7 @@ Jaccard similarity of 0.7 or more.
 
 ![Rows per department before and after cleaning](../symptom_classifier/reports/figures/class_distribution.png)
 
-## Choosing a model
+## Model selection
 
 The model was chosen by experiment. In 2025 three pre-trained models were fine-tuned with the same recipe
 ([`experiments/model-comparison-2025/`](../experiments/model-comparison-2025/)). That split still had the near-duplicate
@@ -84,13 +84,13 @@ The likely reason Bio_ClinicalBERT wins is its pre-training on medical text. Wit
 can only match words it has seen in those rows, while ClinicalBERT has already met the vocabulary in clinical
 notes.
 
-How the model turns text into a department:
+### Model architecture
 
-![How the model turns text into a department](diagrams/model-arch.png)
+![Model architecture](diagrams/model-arch.png)
 
 Fine-tuning trains the new head from scratch and updates the encoder's weights as well.
 
-## Training
+## Training configuration and results
 
 `src/train.py` uses the Hugging Face `Trainer`. Settings live in `src/config.py` and can be overridden from `.env`.
 
@@ -153,20 +153,20 @@ department is almost always in the top three, so the bot shows three options.
 With 26 test rows, one row is worth about 4 points of accuracy. The baseline's 5-fold cross-validation on the 145
 training and validation rows (55.9 % ± 7.4 %, printed by `src/baseline.py`) shows how much a score moves between splits, so read the numbers above as rough.
 
-## Verdict
+## Conclusion
 
 On this data the fine-tuned model beats a sensible baseline by about 12 points and is well suited to
 suggesting a short list of departments. It isn't reliable enough to give a single answer when its confidence is
 below 0.7, and it handles vague, general complaints badly.
 
-## Inference
+## Inference logic
 
 `src/inference.py` loads the model once and turns the probabilities into an answer with three tiers. The thresholds
 come from `HIGH_CONFIDENCE_THRESHOLD` and `LOW_CONFIDENCE_THRESHOLD`.
 
-![From probabilities to an answer](diagrams/inference.png)
+![Inference decision logic](diagrams/inference.png)
 
-## API
+## Inference API
 
 | Endpoint | Purpose |
 |---|---|
@@ -177,7 +177,7 @@ come from `HIGH_CONFIDENCE_THRESHOLD` and `LOW_CONFIDENCE_THRESHOLD`.
 When `CLASSIFIER_API_KEY` is set, `/classify` returns 401 unless the request has the matching `X-API-Key` header.
 Text outside 5 to 1,000 characters gets a 422, and a missing model gets a 503 that says which script to run.
 
-## Tests
+## Testing
 
 ```bash
 cd symptom_classifier
