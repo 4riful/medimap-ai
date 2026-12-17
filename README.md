@@ -17,8 +17,8 @@ The project has three parts that run as separate services:
 ![Chat assistant suggesting Cardiology on the patient site](docs/images/chat.png)
 
 > [!WARNING]
-> This is a learning project. The model was trained on 171 short symptom lists and has not been clinically
-> validated. Its answer is a suggestion for a demo, not medical advice.
+> This is a learning project. The dataset is 171 short symptom lists (119 used for training), and the model has
+> not been clinically validated. Its answer is a suggestion for a demo, not medical advice.
 
 ## How the parts connect
 
@@ -91,7 +91,7 @@ cp admin-frontend/.env.example admin-frontend/.env
 # 3. Start the classifier, API and both sites (Ctrl+C stops all four)
 ./run.sh
 
-# 4. Optional: expose the classifier to Botpress (see docs/botpress.md)
+# 4. Optional, in a second terminal: expose the classifier to Botpress (see docs/botpress.md)
 ../symptom_classifier/tunnel.sh
 ```
 
@@ -100,7 +100,7 @@ staff site, and add departments named exactly like the classifier's labels ("Car
 links find them. Without SMTP settings, the verification link is printed in the API log.
 
 The classifier has 27 tests that run without the trained model (`python -m pytest -q` in `symptom_classifier/`).
-GitHub Actions runs them on every push, with ESLint and a production build for both sites and a syntax check of the
+GitHub Actions runs them on every pull request and on pushes to main, with ESLint and a production build for both sites and a syntax check of the
 API.
 
 ## Repository layout

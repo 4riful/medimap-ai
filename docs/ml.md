@@ -64,9 +64,9 @@ features over words and word pairs, fed to logistic regression (`src/baseline.py
 
 ![Test accuracy by model](../symptom_classifier/reports/figures/model_comparison.png)
 
-Bio_ClinicalBERT wins because it starts with medical vocabulary. With 119 training rows, the baseline can only match
-words it has seen, while ClinicalBERT already places "breathlessness" near "dyspnoea" and "polyuria" near endocrine
-problems.
+The likely reason Bio_ClinicalBERT wins is its pre-training on medical text. With 119 training rows, the baseline
+can only match words it has seen in those rows, while ClinicalBERT has already met the vocabulary in clinical
+notes.
 
 How the model turns text into a department:
 
@@ -134,8 +134,8 @@ The confidence score is what decides how the bot words its answer, so it was che
 Above 0.7 the top guess is usually right, so the bot gives one department. Below 0.7 it's a coin flip, but the right
 department is almost always in the top three, so the bot shows three options.
 
-With 26 test rows, one row is worth about 4 points of accuracy. The baseline's 5-fold cross-validation
-(55.9 % ± 7.4 %) shows how much a score moves between splits, so read the numbers above as rough.
+With 26 test rows, one row is worth about 4 points of accuracy. The baseline's 5-fold cross-validation on the 145
+training and validation rows (55.9 % ± 7.4 %, printed by `src/baseline.py`) shows how much a score moves between splits, so read the numbers above as rough.
 
 ## Verdict
 
@@ -171,4 +171,4 @@ python -m pytest -q     # 27 tests, no trained model needed
 
 The tests mock the model's probabilities, so they cover the three-tier rule, the keyword fallback, input
 validation, the API key and the preprocessing functions without the 400 MB weights. GitHub Actions runs them on
-every push, together with ESLint and a production build for both sites and a syntax check of the API.
+every pull request and on pushes to main, together with ESLint and a production build for both sites and a syntax check of the API.
