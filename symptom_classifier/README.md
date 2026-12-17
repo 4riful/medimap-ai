@@ -2,7 +2,8 @@
 
 Fine-tunes [Bio_ClinicalBERT](https://huggingface.co/emilyalsentzer/Bio_ClinicalBERT) to map a free-text symptom
 description to one of ten hospital departments, and serves it with FastAPI. It is part of
-[MediMap AI](../README.md). The root README explains the dataset, model choice, training and evaluation in depth.
+[MediMap AI](../README.md). The dataset, model choice, training and evaluation are explained in
+[docs/ml.md](../docs/ml.md).
 
 | Model (same 26-row test set) | Accuracy | Macro F1 |
 |---|---|---|
@@ -51,7 +52,7 @@ exposing the API.
 `./tunnel.sh` opens a free Cloudflare quick tunnel to port 8000 and prints a `https://….trycloudflare.com`
 address. It refuses to start without an API key. The address changes every time the tunnel starts, so after each
 restart paste the new one into the bot's `CLASSIFIER_URL` configuration variable in Botpress. See
-[Part 2 of the root README](../README.md#part-2-the-botpress-conversation-layer).
+[docs/botpress.md](../docs/botpress.md).
 
 ## Layout
 
