@@ -165,8 +165,8 @@ runs both on every pull request and on pushes to main, with ESLint and a product
 - Only 171 rows after cleaning (119 for training), all tidy symptom lists. Real patients write differently, so
   expect lower accuracy on free text.
 - No age, sex or medical history, and no urgency detection beyond the bot's fixed emergency question.
-- The model gets every General Medicine test row wrong. That is the department for vague complaints such as fever
-  and fatigue.
+- The model gets every General Medicine test row wrong. In this dataset that department's rows also look like
+  other departments' (for example high blood pressure, which the model sends to Cardiology).
 
 Possible next steps: more and messier training data, calibrating the confidence (temperature scaling) and tuning
 the thresholds on validation data, and cross-validating the fine-tuned model on a GPU.

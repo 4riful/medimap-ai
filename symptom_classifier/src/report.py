@@ -260,8 +260,8 @@ def plot_model_comparison(model_acc, baseline_acc, test_size):
     ax.grid(axis="x", visible=False)
     ax.text(0.99, 0.97,
             f"Final split: {test_size} test rows, near-duplicates removed.\n"
-            "Comparison runs (hatched): 48-row test split that contained\n"
-            "near-copies of training rows, so they overstate accuracy.",
+            "Comparison runs (hatched): earlier data with 12 departments\n"
+            "and near-copies, 48 test rows; not comparable with the final split.",
             transform=ax.transAxes, ha="right", va="top", fontsize=8, color=MUTED)
     save(fig, "model_comparison.png")
 
