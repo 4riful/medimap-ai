@@ -140,10 +140,13 @@ Failed calls show up in the Studio logs as `classifier error <status>`.
 
 | Complaint / other symptoms | Reply |
 |---|---|
-| chest pain and breathlessness when I walk / sweating | Cardiology, 84 % confidence (also checked on the published bot) |
+| chest pain and breathlessness when I walk / sweating | Cardiology, 84 % confidence |
 | itchy red patches on my arms / none | Dermatology, 79 % confidence |
 | I feel tired / none | Not sure: three departments to choose from |
 | Emergency question answered Yes | The emergency message, then the conversation ends |
+
+The Cardiology conversation was run on the published bot. The Dermatology and "I feel tired" rows were checked by
+running the card's code against the classifier API outside Botpress.
 
 ## Known limitations
 
