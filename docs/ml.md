@@ -27,23 +27,39 @@ results they produced are committed in [`symptom_classifier/reports/`](../sympto
 
 ## Data
 
-The data comes from the [SymbiPredict dataset](https://doi.org/10.17632/dv5z3v2xyd.1) (Mendeley Data, CC BY 4.0,
-DOI 10.17632/dv5z3v2xyd.1), which lists symptoms as yes/no flags next to a disease. For this project the symptoms
-were rewritten as text and each disease was mapped to the department that treats it.
+The data comes from the [SymbiPredict dataset](https://doi.org/10.17632/dv5z3v2xyd.1) (Mendeley Data, CC BY 4.0).
+Getting it ready took two steps.
 
-`data/raw/symptoms.csv` has 315 rows, each a comma-separated symptom list and a department, for example
-`"itching, skin rash, nodal skin eruptions", Dermatology`. `data_preprocessing.py` prepares it:
+### Step 1: from symptom flags to text
+
+SymbiPredict is a table of yes/no answers, one column per symptom, with a disease at the end:
+
+| itching | skin rash | fever | cough | ... | disease |
+|---|---|---|---|---|---|
+| yes | yes | no | no | ... | Fungal infection |
+
+The "yes" columns were written out as a symptom list, and each disease was replaced by the department that treats
+it. The result is `data/raw/symptoms.csv`:
+
+| symptoms | department |
+|---|---|
+| itching, skin rash, nodal skin eruptions | Dermatology |
+
+### Step 2: cleaning and splitting
+
+`src/data_preprocessing.py` then prepares that file for training:
 
 | Step | What happens | Rows left |
 |---|---|---|
-| Clean | Lower-case and trim the text, fix stray spaces in labels, drop empty rows | 314 |
-| Scope | Drop Radiology (a service other departments order, not one patients pick) and Pediatrics (depends on age, which the text doesn't contain) | 267 |
-| De-duplicate | Within each department, group rows whose symptom sets overlap by Jaccard similarity ≥ 0.7 and keep the most complete one | 171 |
-| Split | Stratified 70 / 15 / 15 split, seed 42 | 119 / 26 / 26 |
+| Start | The raw file | 315 |
+| Clean | Lower-case the text, tidy the spacing, drop empty rows | 314 |
+| Keep ten departments | Drop Radiology (patients don't choose it themselves) and Pediatrics (it depends on age, which the text doesn't have) | 267 |
+| Remove near-copies | Within a department, when two rows share most of their symptoms, keep only the fuller one | 171 |
+| Split | 70 % for training, 15 % for validation, 15 % for testing, with every department in each part | 119 / 26 / 26 |
 
-The de-duplication step matters most. Many rows were the same list with one symptom dropped, so a random split put
-near-copies on both sides, and the test score measured memory. After this step no validation or test row has a
-same-department training row with Jaccard similarity ≥ 0.7.
+Removing near-copies matters most. Many rows were the same list with one symptom dropped. Left in, a near-copy of a
+training row lands in the test set, and the model scores well by remembering it. "Most of their symptoms" means a
+Jaccard similarity of 0.7 or more.
 
 ![Rows per department before and after cleaning](../symptom_classifier/reports/figures/class_distribution.png)
 
