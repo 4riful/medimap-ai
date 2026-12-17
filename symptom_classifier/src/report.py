@@ -48,10 +48,10 @@ from src.inference import predict_proba  # noqa: E402
 REPORTS_DIR = BASE_DIR / "reports"
 FIGURES_DIR = REPORTS_DIR / "figures"
 
-# Results of the 2025 model comparison (experiments/model-comparison-2025 in the monorepo).
-# That run used a 48-row test split taken before near-duplicates were removed, so near-copies
-# of training rows were in its test set: the numbers are not comparable with the current split.
-EARLIER_RESULTS_2025 = {"BERT-base": 0.5833, "DistilBERT": 0.6667, "ClinicalBERT": 0.7083}
+# Results of the backbone comparison (experiments/model-comparison in the monorepo).
+# It used a 48-row test split taken before near-duplicates were removed, so near-copies
+# of training rows were in its test set: the numbers are not comparable with the final split.
+COMPARISON_RESULTS = {"BERT-base": 0.5833, "DistilBERT": 0.6667, "ClinicalBERT": 0.7083}
 
 # Plot style: white background so the PNGs read on GitHub's light and dark themes
 BLUE, ORANGE, GRAY = "#257de0", "#f47230", "#a8a8a8"
@@ -245,9 +245,9 @@ def plot_per_class_f1(y_true, model_pred, baseline_pred, labels):
 
 
 def plot_model_comparison(model_acc, baseline_acc, test_size):
-    rows = [("TF-IDF + LogReg\n(current split)", baseline_acc, ORANGE, False)]
-    rows += [(f"{name}\n(2025, leaky split)", acc, GRAY, True) for name, acc in EARLIER_RESULTS_2025.items()]
-    rows.append(("ClinicalBERT\n(current split)", model_acc, BLUE, False))
+    rows = [("TF-IDF + LogReg\n(final split)", baseline_acc, ORANGE, False)]
+    rows += [(f"{name}\n(comparison split)", acc, GRAY, True) for name, acc in COMPARISON_RESULTS.items()]
+    rows.append(("ClinicalBERT\n(final split)", model_acc, BLUE, False))
     fig, ax = plt.subplots(figsize=(9, 4.5))
     for i, (name, acc, color, old) in enumerate(rows):
         ax.bar(i, acc, width=0.6, color=color, hatch="//" if old else None, edgecolor="white", lw=0)
@@ -259,8 +259,8 @@ def plot_model_comparison(model_acc, baseline_acc, test_size):
     ax.set_title("Test accuracy by model")
     ax.grid(axis="x", visible=False)
     ax.text(0.99, 0.97,
-            f"Current split: {test_size} test rows, near-duplicates removed.\n"
-            "2025 runs (hatched): 48-row test split that still contained\n"
+            f"Final split: {test_size} test rows, near-duplicates removed.\n"
+            "Comparison runs (hatched): 48-row test split that contained\n"
             "near-copies of training rows, so they overstate accuracy.",
             transform=ax.transAxes, ha="right", va="top", fontsize=8, color=MUTED)
     save(fig, "model_comparison.png")

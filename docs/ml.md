@@ -5,12 +5,17 @@
 The classifier reads a short symptom description and suggests one of ten hospital departments. This page follows
 the work in order: the data, the model choice, training, evaluation, and how a probability becomes an answer.
 
-| Question | Short answer |
-|---|---|
-| What data? | 315 rows derived from SymbiPredict, 171 after cleaning and removing near-duplicates |
-| Which model? | Bio_ClinicalBERT, fine-tuned. It beat BERT-base and DistilBERT in a 2025 comparison |
-| How good? | 69 % test accuracy against 58 % for a TF-IDF baseline. The right department is in the top 3 for 92 % |
-| How is it used? | One department when confidence is at least 0.7, otherwise a short list |
+## Contents
+
+- [ML pipeline](#ml-pipeline)
+- [Dataset and preprocessing](#dataset-and-preprocessing)
+- [Model selection](#model-selection)
+- [Training configuration and results](#training-configuration-and-results)
+- [Evaluation](#evaluation)
+- [Conclusion](#conclusion)
+- [Inference logic](#inference-logic)
+- [Inference API](#inference-api)
+- [Testing](#testing)
 
 The task is multi-class text classification: a short symptom description in, one of ten departments out
 (Cardiology, Dermatology, ENT, Endocrinology, Gastroenterology, General Medicine, Hematology, Neurology,
@@ -49,13 +54,14 @@ it. The result is `data/raw/symptoms.csv`:
 
 `src/data_preprocessing.py` then prepares that file for training:
 
-| Step | What happens | Rows left |
-|---|---|---|
-| Start | The raw file | 315 |
-| Clean | Lower-case the text, tidy the spacing, drop empty rows | 314 |
-| Keep ten departments | Drop Radiology (patients don't choose it themselves) and Pediatrics (it depends on age, which the text doesn't have) | 267 |
-| Remove near-copies | Within a department, when two rows share most of their symptoms, keep only the fuller one | 171 |
-| Split | 70 % for training, 15 % for validation, 15 % for testing, with every department in each part | 119 / 26 / 26 |
+1. Start with the raw file: 315 rows.
+2. Clean: lower-case the text, tidy the spacing and drop empty rows. 314 rows are left.
+3. Keep ten departments: drop Radiology (patients don't choose it themselves) and Pediatrics (it depends on age,
+   which the text doesn't have). 267 rows are left.
+4. Remove near-copies: within a department, when two rows share most of their symptoms, keep only the fuller one.
+   171 rows are left.
+5. Split: 70 % for training, 15 % for validation and 15 % for testing, with every department in each part. That
+   gives 119, 26 and 26 rows.
 
 Removing near-copies matters most. Many rows were the same list with one symptom dropped. Left in, a near-copy of a
 training row lands in the test set, and the model scores well by remembering it. "Most of their symptoms" means a
@@ -65,15 +71,13 @@ Jaccard similarity of 0.7 or more.
 
 ## Model selection
 
-The model was chosen by experiment. In 2025 three pre-trained models were fine-tuned with the same recipe
-([`experiments/model-comparison-2025/`](../experiments/model-comparison-2025/)). That split still had the near-duplicate
-leak, so its numbers are optimistic, but the ranking held:
+The model was chosen by experiment. Three pre-trained models were fine-tuned with the same settings
+([`experiments/model-comparison/`](../experiments/model-comparison/)). That comparison ran on the data before
+near-copies were removed, so its numbers are optimistic, but it gives the ranking:
 
-| Model | Pre-trained on | Test accuracy (2025 split) |
-|---|---|---|
-| `bert-base-uncased` | Books and Wikipedia | 58.3 % |
-| `distilbert-base-uncased` | Distilled from BERT-base | 66.7 % |
-| `emilyalsentzer/Bio_ClinicalBERT` | Biomedical papers, then MIMIC-III clinical notes | 70.8 % |
+- `bert-base-uncased` (pre-trained on books and Wikipedia): 58.3 % test accuracy
+- `distilbert-base-uncased` (distilled from BERT-base): 66.7 %
+- `emilyalsentzer/Bio_ClinicalBERT` (biomedical papers, then MIMIC-III clinical notes): 70.8 %
 
 On the cleaned data, Bio_ClinicalBERT was then compared with a classic baseline trained on the same rows: TF-IDF
 features over words and word pairs, fed to logistic regression (`src/baseline.py`).
@@ -94,14 +98,12 @@ Fine-tuning trains the new head from scratch and updates the encoder's weights a
 
 `src/train.py` uses the Hugging Face `Trainer`. Settings live in `src/config.py` and can be overridden from `.env`.
 
-| Setting | Value |
-|---|---|
-| Optimiser | AdamW, learning rate 2e-5 with linear decay (Trainer defaults, no warm-up) |
-| Batch size | 8 |
-| Max sequence length | 128 tokens (every symptom list fits) |
-| Epochs | Up to 50, evaluated on the validation set after each |
-| Early stopping | Stop after 3 epochs without a lower validation loss, then restore the best epoch |
-| Hardware | CPU, about 19 minutes |
+- Optimiser: AdamW, learning rate 2e-5 with linear decay (the Trainer defaults, no warm-up)
+- Batch size: 8
+- Maximum sequence length: 128 tokens, which fits every symptom list
+- Epochs: up to 50, with an evaluation on the validation set after each one
+- Early stopping: stop after 3 epochs without a lower validation loss, then restore the best epoch
+- Hardware: CPU, about 19 minutes
 
 Validation loss kept falling until epoch 17 (0.974). The three epochs after it didn't improve, so training stopped
 and epoch 17 was restored. The checkpoint is picked by loss rather than accuracy: with 26 validation rows, accuracy
@@ -123,10 +125,9 @@ Epoch 17.0  val_loss 0.9741  val_acc 0.6538  val_f1 0.6288
 `src/evaluate.py` scores the kept model on the 26 test rows, which played no part in training or in choosing the
 checkpoint. `src/report.py` adds the baseline, the plots and [`metrics.json`](../symptom_classifier/reports/metrics.json).
 
-| Model (same 26 test rows) | Accuracy | Macro F1 | Right department in top 3 |
-|---|---|---|---|
-| TF-IDF + logistic regression | 57.7 % | 0.56 | |
-| Fine-tuned Bio_ClinicalBERT | 69.2 % (18 / 26) | 0.68 | 92.3 % (24 / 26) |
+- TF-IDF + logistic regression: 57.7 % accuracy, macro F1 0.56
+- Fine-tuned Bio_ClinicalBERT: 69.2 % accuracy (18 of 26), macro F1 0.68. The right department is in its top three
+  for 92.3 % of rows (24 of 26).
 
 ![Confusion matrix](../symptom_classifier/reports/figures/confusion_matrix.png)
 
@@ -168,11 +169,10 @@ come from `HIGH_CONFIDENCE_THRESHOLD` and `LOW_CONFIDENCE_THRESHOLD`.
 
 ## Inference API
 
-| Endpoint | Purpose |
-|---|---|
-| `POST /classify` | `{"symptoms": "..."}` → `department`, `confidence`, `fallback`, `source`, `candidates`, `top_predictions` |
-| `GET /health` | Whether the model is loaded, its departments and thresholds (no key needed) |
-| `GET /docs` | Interactive OpenAPI docs |
+- `POST /classify` takes `{"symptoms": "..."}` and returns `department`, `confidence`, `fallback`, `source`,
+  `candidates` and `top_predictions`.
+- `GET /health` reports whether the model is loaded, its departments and its thresholds. It needs no key.
+- `GET /docs` serves the interactive OpenAPI docs.
 
 When `CLASSIFIER_API_KEY` is set, `/classify` returns 401 unless the request has the matching `X-API-Key` header.
 Text outside 5 to 1,000 characters gets a 422, and a missing model gets a 503 that says which script to run.

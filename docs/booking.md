@@ -2,17 +2,21 @@
 
 [Back to the overview](../README.md)
 
+Contents: [User roles and permissions](#user-roles-and-permissions) ·
+[API architecture](#api-architecture) · [Data model](#data-model) · [Booking logic](#booking-logic) ·
+[Authentication and authorization](#authentication-and-authorization)
+
 The booking app is where the chat's suggestion turns into an appointment. It has a patient site, a staff site for
 admins and doctors, and one Express API on MongoDB. The code is in [`booking/`](../booking/).
 
 ## User roles and permissions
 
-| Role | Site | What they can do |
-|---|---|---|
-| Visitor | Patient site | Browse departments and doctors, chat with the assistant, register |
-| Patient | Patient site, `/dashboard` | Book, reschedule and cancel appointments, edit their profile, read notifications |
-| Doctor | Staff site | See their appointments, mark them completed, set working hours, block slots |
-| Admin | Staff site | Manage departments, doctors and patients, see all appointments and statistics, notify doctors |
+- Visitor (patient site): browse departments and doctors, chat with the assistant, register.
+- Patient (patient site, `/dashboard`): book, reschedule and cancel appointments, edit their profile, read
+  notifications.
+- Doctor (staff site): see their appointments, mark them completed, set working hours, block slots.
+- Admin (staff site): manage departments, doctors and patients, see all appointments and statistics, notify
+  doctors.
 
 | Book page opened from the chat link | Admin dashboard |
 |---|---|

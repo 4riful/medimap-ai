@@ -20,51 +20,57 @@ The system has three components that run as separate services:
 > This is a learning project. The dataset is 171 short symptom lists (119 used for training), and the model has
 > not been clinically validated. Its answer is a suggestion for a demo, not medical advice.
 
+## Contents
+
+- [System architecture](#system-architecture)
+- [End-to-end user flow](#end-to-end-user-flow)
+- [Model performance summary](#model-performance-summary)
+- [Local setup](#local-setup)
+- [Repository structure](#repository-structure)
+- [Limitations](#limitations)
+
+Detailed documentation:
+
+- [Symptom classifier: methodology and results](docs/ml.md)
+- [Botpress chat assistant](docs/botpress.md)
+- [Booking application](docs/booking.md)
+- [Model comparison experiment](experiments/model-comparison/)
+
 ## System architecture
 
 ![System architecture](docs/diagrams/system-map.png)
 
-| Component | Folder | Stack | Port |
-|---|---|---|---|
-| Classifier and its pipeline | `symptom_classifier/` | Python, PyTorch, Hugging Face Transformers, scikit-learn, FastAPI | 8000 |
-| Chat assistant | Botpress Cloud ([setup](docs/botpress.md)) | Botpress workflow with one Execute Code card | |
-| Booking API | `booking/backend/` | Node.js, Express, Mongoose, JWT, bcrypt, Cloudinary, Nodemailer | 4000 |
-| Patient site | `booking/frontend/` | React 18, Vite, Tailwind CSS, `@botpress/webchat` | 5173 |
-| Staff site | `booking/admin-frontend/` | React 18, Vite, Tailwind CSS, FullCalendar, Chart.js | 5174 |
-| Model comparison (2025) | `experiments/model-comparison-2025/` | The experiment that picked the model | |
+- Classifier (`symptom_classifier/`, port 8000): Python, PyTorch, Hugging Face Transformers, scikit-learn and
+  FastAPI. It holds the training pipeline and serves the model.
+- Chat assistant (Botpress Cloud): a Botpress workflow with one Execute Code card that calls the classifier.
+- Booking API (`booking/backend/`, port 4000): Node.js, Express, Mongoose, JWT, bcrypt, Cloudinary and
+  Nodemailer.
+- Patient site (`booking/frontend/`, port 5173): React 18, Vite, Tailwind CSS and `@botpress/webchat`.
+- Staff site (`booking/admin-frontend/`, port 5174): React 18, Vite, Tailwind CSS, FullCalendar and Chart.js.
 
-The booking app never calls the classifier. Botpress calls it through the tunnel, and the patient reaches the
-booking app through the link in the bot's reply.
+The booking app never calls the classifier. Botpress calls it through a Cloudflare tunnel, and the patient reaches
+the booking app through the link in the bot's reply.
 
 ## End-to-end user flow
 
 ![End-to-end user flow](docs/diagrams/journey.png)
 
-In the first version (2024) the bot ended with "visit our Cardiology department" and the patient had to register
-and search for a doctor on their own. Now the reply links to the booking page with the department already chosen,
-and a patient who isn't signed in comes back to that page after signing in.
+The bot's reply links to the booking page with the department already chosen. A patient who isn't signed in is sent
+to the sign-in page and then back to the same link.
 
 ## Model performance summary
 
-| | |
-|---|---|
-| Task | A short symptom description in, one of ten departments out |
-| Data | 315 rows derived from [SymbiPredict](https://doi.org/10.17632/dv5z3v2xyd.1) (CC BY 4.0), 171 after cleaning |
-| Model | Fine-tuned Bio_ClinicalBERT, chosen over BERT-base and DistilBERT |
-| Test accuracy | 69 % (TF-IDF baseline: 58 %). The right department is in the top 3 for 92 % |
-| How it answers | One department when confidence is at least 0.7, otherwise a short list to choose from |
+The classifier takes a short symptom description and returns one of ten departments. It is a fine-tuned
+Bio_ClinicalBERT, chosen over BERT-base and DistilBERT. The data is derived from
+[SymbiPredict](https://doi.org/10.17632/dv5z3v2xyd.1) (CC BY 4.0) and has 171 rows after cleaning.
+
+- Test accuracy is 69 %, against 58 % for a TF-IDF and logistic regression baseline.
+- The right department is among the model's top three for 92 % of test rows.
+- When the model's confidence is at least 0.7 it gives one department. Below that it gives a short list to choose
+  from.
 
 The test set has 26 rows, so read these numbers as rough. The full methodology and all figures are in
 [docs/ml.md](docs/ml.md).
-
-## Documentation
-
-| Page | What it covers |
-|---|---|
-| [docs/ml.md](docs/ml.md) | Classifier methodology: ML pipeline, dataset and preprocessing, model selection, training, evaluation, inference logic, API |
-| [docs/botpress.md](docs/botpress.md) | Chat assistant: conversation flow, classifier integration, configuration, tunnel setup |
-| [docs/booking.md](docs/booking.md) | Booking application: user roles, API architecture, data model, booking logic, authentication |
-| [experiments/model-comparison-2025/](experiments/model-comparison-2025/) | The experiment that picked the model |
 
 ## Local setup
 
@@ -119,7 +125,7 @@ API.
 │   ├── admin-frontend/          staff site (admins and doctors)
 │   └── run.sh                   starts all services
 ├── experiments/
-│   └── model-comparison-2025/   BERT vs DistilBERT vs ClinicalBERT
+│   └── model-comparison/        BERT vs DistilBERT vs ClinicalBERT
 ├── docs/
 │   ├── ml.md                    classifier: data, training, evaluation, inference
 │   ├── botpress.md              chat assistant workflow, settings and the tunnel
@@ -138,13 +144,5 @@ API.
 
 Possible next steps: more and messier training data, calibrating the confidence (temperature scaling) and tuning
 the thresholds on validation data, and cross-validating the fine-tuned model on a GPU.
-
-## Project history
-
-- 2024: dataset, ClinicalBERT fine-tuning, FastAPI service, Botpress assistant, then the booking app.
-- 2025: compared BERT-base, DistilBERT and ClinicalBERT; moved settings into environment variables.
-- 2026: removed near-duplicates (fixing a leaky split) and retrained with early stopping; added the baseline,
-  reports and tests; protected the API with a key and connected Botpress through a tunnel; linked the chat to the
-  booking page; fixed booking bugs (double booking, prices from the browser, open notification routes).
 
 Released under the [MIT License](LICENSE).

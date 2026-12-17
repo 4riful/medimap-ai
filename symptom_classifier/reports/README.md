@@ -16,7 +16,7 @@ python src/report.py   # needs the trained model and data/processed/ (see ../REA
 | `figures/training_curves.png` | Training and validation loss, validation accuracy and F1 per epoch, with the kept (best) epoch marked |
 | `figures/confusion_matrix.png` | ClinicalBERT's test predictions against the true departments (counts) |
 | `figures/per_class_f1.png` | Per-department F1, ClinicalBERT vs the baseline, with test support per department |
-| `figures/model_comparison.png` | Test accuracy of the baseline, the 2025 runs (older split with leakage, hatched) and the current ClinicalBERT |
+| `figures/model_comparison.png` | Test accuracy of the baseline, the model comparison runs (split with near-copies, hatched) and the final ClinicalBERT |
 | `figures/confidence_vs_correctness.png` | Top-1 confidence of each test prediction, split by right and wrong, with the 0.3 and 0.7 thresholds |
 
 With 26 test rows, one row is about 4 accuracy points, so treat small differences as noise.
