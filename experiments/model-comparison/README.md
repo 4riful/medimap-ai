@@ -3,12 +3,11 @@
 An experiment that compared three Transformer backbones for the symptom-to-department task. It is the record of how
 the model was chosen. The maintained code is in [`symptom_classifier/`](../../symptom_classifier).
 
-- `bert-base-uncased` (pre-trained on books and Wikipedia): 58.3 % test accuracy.
-  [metrics](models/bert_base/evaluation_metrics.txt), [log](models/bert_base/logs/training.log)
-- `distilbert-base-uncased` (distilled from BERT-base): 66.7 %.
-  [metrics](models/distilbert/evaluation_metrics.txt), [curves](models/distilbert/plots/)
-- `emilyalsentzer/Bio_ClinicalBERT` (biomedical papers, then MIMIC-III clinical notes): 70.8 %.
-  [metrics](models/clinicalbert_finetuned/evaluation_metrics.txt), [curves](models/clinicalbert_finetuned/plots/)
+| Model | Pre-trained on | Test accuracy | Macro F1 | Results |
+|---|---|---|---|---|
+| `bert-base-uncased` | Books and Wikipedia | 58.3 % (28 of 48) | 0.52 | [metrics](models/bert_base/evaluation_metrics.txt) · [log](models/bert_base/logs/training.log) |
+| `distilbert-base-uncased` | Distilled from BERT-base | 66.7 % (32 of 48) | 0.66 | [metrics](models/distilbert/evaluation_metrics.txt) · [curves](models/distilbert/plots/) |
+| `emilyalsentzer/Bio_ClinicalBERT` | Biomedical papers, then MIMIC-III clinical notes | 70.8 % (34 of 48) | 0.70 | [metrics](models/clinicalbert_finetuned/evaluation_metrics.txt) · [curves](models/clinicalbert_finetuned/plots/) |
 
 Setup: the 315-row dataset with all 12 departments (Radiology and Pediatrics were dropped later), 219 / 47 / 48
 train / validation / test rows, 10 epochs, batch size 8, learning rate 2e-5 ([configs](configs/)). Each run was started with `python src/train.py --config configs/<name>.json`. The data
