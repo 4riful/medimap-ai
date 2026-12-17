@@ -28,8 +28,8 @@ results they produced are committed in [`symptom_classifier/reports/`](../sympto
 ## Data
 
 The data comes from the [SymbiPredict dataset](https://doi.org/10.17632/dv5z3v2xyd.1) (Mendeley Data, CC BY 4.0,
-DOI 10.17632/dv5z3v2xyd.1): 4,961 records, each with 132 yes/no symptom flags and one of 41 diseases. For this
-project its symptoms were rewritten as text and each disease was mapped to the department that treats it.
+DOI 10.17632/dv5z3v2xyd.1), which lists symptoms as yes/no flags next to a disease. For this project the symptoms
+were rewritten as text and each disease was mapped to the department that treats it.
 
 `data/raw/symptoms.csv` has 315 rows, each a comma-separated symptom list and a department, for example
 `"itching, skin rash, nodal skin eruptions", Dermatology`. `data_preprocessing.py` prepares it:
